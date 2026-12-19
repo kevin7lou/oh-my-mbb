@@ -1,12 +1,14 @@
 <div align="center">
 
-# oh-my-mbb
+# ![oh-my-mbb](docs/assets/oh-my-mbb.webp)
 
 **Build editable strategy decks from data you can trace.**
 
-English · [简体中文](README.zh-CN.md) · [v2.0.0](https://github.com/kevin7lou/oh-my-mbb/releases/tag/v2.0.0)
+[![18 chart types](docs/assets/badges/charts.svg)](knowledge/chart-archetypes/catalog.yaml) [![30 frameworks](docs/assets/badges/frameworks.svg)](knowledge/frameworks/index.json) [![5 agent skills](docs/assets/badges/skills.svg)](#agent-skills)
 
-[Quick start](#quick-start) · [Example](examples/channel-mix/plan.json) · [Chart catalog](knowledge/chart-archetypes/catalog.yaml) · [Agent skills](#agent-skills) · [Contributors](#contributors) · [MIT](LICENSE)
+English · [简体中文](README.zh-CN.md) · [Releases](https://github.com/kevin7lou/oh-my-mbb/releases/latest) · [MIT](LICENSE)
+
+[Quick start](#quick-start) · [Example](examples/channel-mix/plan.json) · [Contributors](#contributors)
 
 </div>
 
@@ -77,6 +79,8 @@ Maintained by [@kevin7lou](https://github.com/kevin7lou) with help from these AI
 </table>
 
 <sub>Icons by [Lobe Icons](https://github.com/lobehub/lobe-icons) · [MIT](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/LICENSE)</sub>
+
+[![Powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 Contributions are welcome. For a rendering issue, include a minimal plan, synthetic data, and the output you expected. Keep client files, credentials, and private workspaces out of submissions.
 

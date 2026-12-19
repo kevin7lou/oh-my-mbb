@@ -1,12 +1,14 @@
 <div align="center">
 
-# oh-my-mbb
+# ![oh-my-mbb](docs/assets/oh-my-mbb.webp)
 
 **让策略报告里的数字有据可查，图表在 PowerPoint 里可编辑。**
 
-[English](README.md) · 简体中文 · [v2.0.0](https://github.com/kevin7lou/oh-my-mbb/releases/tag/v2.0.0)
+[![18 种图表](docs/assets/badges/charts.svg)](knowledge/chart-archetypes/catalog.yaml) [![30 个框架](docs/assets/badges/frameworks.svg)](knowledge/frameworks/index.json) [![5 个智能体技能](docs/assets/badges/skills.svg)](#智能体技能)
 
-[快速开始](#快速开始) · [示例](examples/channel-mix/plan.json) · [图表目录](knowledge/chart-archetypes/catalog.yaml) · [智能体技能](#智能体技能) · [贡献者](#贡献者) · [MIT](LICENSE)
+[English](README.md) · 简体中文 · [最新版本](https://github.com/kevin7lou/oh-my-mbb/releases/latest) · [MIT](LICENSE)
+
+[快速开始](#快速开始) · [示例](examples/channel-mix/plan.json) · [贡献者](#贡献者)
 
 </div>
 
@@ -77,6 +79,8 @@ PowerPoint 中的文字和形状可以编辑，部分图表还支持 PowerPoint 
 </table>
 
 <sub>图标来自 [Lobe Icons](https://github.com/lobehub/lobe-icons) · [MIT 许可](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/LICENSE)</sub>
+
+[![Powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 欢迎参与改进。反馈渲染问题时，请附上能复现问题的最小页面计划、虚构数据和预期效果。请勿提交客户材料、访问凭据或私人工作区。
 
