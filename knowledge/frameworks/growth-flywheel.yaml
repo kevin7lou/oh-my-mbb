@@ -1,0 +1,48 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: growth-flywheel
+title: Growth Flywheel
+version: 1.0.0
+tags:
+  - growth
+  - flywheel
+  - compounding
+  - customer-economics
+framework_spec:
+  topology_id: cyclic-flywheel
+  reporting_chapter: Strategy Synthesis (策略方案)
+  focal_slot_rule: The core hub is the single focal node; radial stages stay primary ink with uniform
+    arc weighting.
+  capacity:
+    min_nodes: 5
+    max_nodes: 8
+    max_chars_per_node: 38
+  slots:
+    - slot_id: core
+      role: core
+      default_label: Compounding Growth Engine
+      emphasis: true
+    - slot_id: node-acquire
+      role: radial_node
+      default_label: Acquire — Reach New Demand
+    - slot_id: node-activate
+      role: radial_node
+      default_label: Activate — First Value Delivered
+    - slot_id: node-retain
+      role: radial_node
+      default_label: Retain — Habit & Loyalty
+    - slot_id: node-expand
+      role: radial_node
+      default_label: Expand — Cross-sell & Upsell
+    - slot_id: node-advocate
+      role: radial_node
+      default_label: Advocate — Referral & Proof
+    - slot_id: arc
+      role: arc_arrow
+      default_label: Reinvestment Loop
+    - slot_id: callout
+      role: callout
+      default_label: North Star Metric & Guardrails

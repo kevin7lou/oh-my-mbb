@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.25", "setuptools>=69"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mbb-core"
+version = "0.1.0"
+description = "Compile data-backed strategy decks into editable PowerPoint, SVG and offline HTML"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "oh-my-mbb contributors" }]
+dependencies = [
+    "python-pptx>=1.0.2",
+    "lxml>=5.2",
+    "openpyxl>=3.1.5",
+    "fonttools>=4.53",
+    "Pillow>=10.4",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "duckdb>=1.0",
+    "polars>=1.5",
+    "pyyaml>=6.0.2",
+    "jsonschema>=4.23",
+    "pypdf>=4.3",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+mbb = "mbb_core.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mbb_core"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/mbb_core", "hatch_build.py", "pyproject.toml", "LICENSE"]
+
+[tool.hatch.build.hooks.custom]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

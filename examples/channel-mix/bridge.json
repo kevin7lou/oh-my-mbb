@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "label": "FY24", "kind": "total", "value": 100 },
+    { "label": "Direct", "kind": "delta", "value": 30 },
+    { "label": "Partners", "kind": "delta", "value": -2 },
+    { "label": "Retail", "kind": "delta", "value": -5 },
+    { "label": "Wholesale", "kind": "delta", "value": -3 },
+    { "label": "FY25", "kind": "total", "value": 120 }
+  ]
+}

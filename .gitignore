@@ -1,0 +1,40 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python & Tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Private data and generated outputs
+.env
+.env.*
+!.env.example
+private/
+workspaces/
+.mbb-local/
+*-local/
+knowledge/sops/
+*.pptx
+*.pptm
+*.potx
+*.pdf
+*.docx
+*.xlsx
+*.epub
+*.pem
+*.p12
+*.key

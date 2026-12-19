@@ -1,0 +1,28 @@
+{
+  "schema_version": "oh-my-mbb.engagement.v1",
+  "artifact_kind": "evidence-ledger",
+  "evidence": {
+    "sources": [
+      { "source_id": "mix", "title": "Synthetic revenue mix", "tier": "T4", "kind": "document", "locator_or_url": "mix.json" },
+      { "source_id": "bridge", "title": "Synthetic changes in sales", "tier": "T4", "kind": "derived", "locator_or_url": "bridge.json" }
+    ],
+    "items": [
+      {
+        "evidence_id": "EV-001", "metric": "Direct share", "value": 0.2, "unit": "fraction",
+        "period": "FY23", "source_id": "mix", "exact_locator": "segments[0].values[0] / 100", "grade": "E"
+      },
+      {
+        "evidence_id": "EV-002", "metric": "Direct share", "value": 0.5, "unit": "fraction",
+        "period": "FY25", "source_id": "mix", "exact_locator": "segments[0].values[2] / 100", "grade": "E"
+      },
+      {
+        "evidence_id": "EV-003", "metric": "Change in direct sales", "value": 30, "unit": "USD millions",
+        "period": "FY24–FY25", "source_id": "bridge", "exact_locator": "items[1].value", "grade": "E"
+      },
+      {
+        "evidence_id": "EV-004", "metric": "Change in other sales", "value": -10, "unit": "USD millions",
+        "period": "FY24–FY25", "source_id": "bridge", "exact_locator": "sum of items[2] through items[4]", "grade": "E"
+      }
+    ]
+  }
+}

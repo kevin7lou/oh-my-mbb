@@ -1,0 +1,558 @@
+# Clean-room chart selection catalog for oh-my-mbb v2.0.
+# Maps analytical intent and data-shape diagnostics to the 18 quantitative
+# chart archetypes (A1..A6 signature exhibits, B1..B9 classics & advanced).
+# No third-party artwork, slide XML, or book prose is copied here.
+schema_version: oh-my-mbb.chart-archetype-catalog.v1
+rights_status: clean-room-original
+description: >-
+  Question-first lookup table used by Mindmbb/Reportmbb to route an analytical
+  intent to a primary chart archetype, its fallback, required data columns,
+  encoding rules, density ceiling, and anti-patterns.
+
+routing_principles:
+  - Choose the archetype from the analytical comparison intent and data-shape diagnostics, never from visual taste.
+  - Verify required columns and distribution shape before rendering; fall back when the primary form distorts magnitude or density.
+  - Keep one focal message per exhibit and preserve truthful scaling (area proportional to value; no truncated baselines for magnitude charts).
+  - Prefer direct labels over legends; use annotations for interpretation and provenance rather than decoration.
+
+diagnostic_thresholds:
+  area_scaling: "Bubble area must scale with value via radius = max(r_min, r_max * sqrt(value / max_value)); linear radius scaling is forbidden."
+  extreme_magnitude_ratio: "When max/min >= 15x, avoid linear bars; use A6 nested-area-multiplier or a log-scale dot plot."
+  time_series_min_periods: 8
+  small_multiple_fallback_density: "When categories x groups exceeds 60 marks, move from B4 bars to A4 grouped-hairline-lollipop or small multiples."
+  forecast_band: "Use B5 rangeX/rangeY shading for forecast windows or regime corridors."
+  waterfall_identity: "Start total + sum(deltas) = end total; verify arithmetic before rendering B1."
+  marimekko_identity: "Column width proportional to column total; segment height proportional to share within column."
+
+intent_lookup:
+  - id: multi-period-ranking-trajectory
+    analytic_intent: Track how ranked entities move across several periods.
+    question: Who gains or loses rank over time, and by how much?
+    diagnostic_trigger: 3-5 periods x 4-8 ranked entities with meaningful rank churn.
+    required_columns: [period, entity, rank_or_value]
+    primary: A1
+    fallback: B3
+    avoid_when: Only two periods exist (use B3) or entities are not comparable across periods.
+    recommended_annotations: [span_bracket, point_callout]
+    narrative_hint: Lead with the largest mover or the newly entered top rank.
+  - id: four-variable-bubble-positioning
+    analytic_intent: Position entities on two continuous axes with size and a fourth ordinal score.
+    question: Which entities combine high X, high Y, scale, and maturity?
+    diagnostic_trigger: Continuous X and Y plus bubble size V and 3-5 discrete tiers.
+    required_columns: [entity, x_value, y_value, size_value, tier]
+    primary: A2
+    fallback: B4
+    avoid_when: Points cluster tightly with overlapping values and no clear axis meaning.
+    recommended_annotations: [point_callout, rangeX]
+    narrative_hint: Call out the focal quadrant or highest-priority bubble.
+  - id: categorical-crosstab-intensity
+    analytic_intent: Compare a categorical cross-tab of values or shares with marginal totals.
+    question: Which row-column combinations carry the highest intensity or share?
+    diagnostic_trigger: 2-6 rows x 2-6 columns with marginal totals and percentage shares.
+    required_columns: [row, column, value, share_optional]
+    primary: A3
+    fallback: B4
+    avoid_when: Values require exact table lookup and signed variance rather than tonal intensity.
+    recommended_annotations: [point_callout, span_bracket]
+    narrative_hint: Focus the darkest cells and step back headers and totals.
+  - id: dense-multi-group-benchmark
+    analytic_intent: Compare many categories across several groups or cohorts.
+    question: Where do cohorts diverge from their category mean or benchmark?
+    diagnostic_trigger: 6-12 categories x 3-6 series (25-60 values) with group averages.
+    required_columns: [category, series, value]
+    primary: A4
+    fallback: B4
+    avoid_when: Fewer than 4 categories or only one series (use a simple bar).
+    recommended_annotations: [lineY, point_callout]
+    narrative_hint: Highlight categories above or below their group mean dashed line.
+  - id: structural-mix-migration
+    analytic_intent: Show how component shares migrate across periods while displaying absolute totals.
+    question: How did the mix shift across periods, and what moved the absolute total?
+    diagnostic_trigger: 2-4 periods x 3-7 share components with percentages summing to 100.
+    required_columns: [period, component, share, absolute_total_optional]
+    primary: A5
+    fallback: B2
+    avoid_when: Only one period exists (use B2 marimekko or stacked bars).
+    recommended_annotations: [connector_bridge, lineX]
+    narrative_hint: Identify the component that gained or lost the largest share.
+  - id: extreme-magnitude-disparity
+    analytic_intent: Compare quantities whose ratio spans 15x to 1000x or more.
+    question: How large is the disparity, and what does the inner quantity look like inside the outer scale?
+    diagnostic_trigger: Pairwise ratio max/min >= 15x so linear bars collapse.
+    required_columns: [facet_or_pair, large_value, small_value]
+    primary: A6
+    fallback: B4
+    avoid_when: Ratios are below 15x (use B4 or B3) or values are already log-scaled.
+    recommended_annotations: [point_callout, span_bracket]
+    narrative_hint: State the exact multiplier and note any minimum-clamped inner square.
+  - id: sequential-variance-bridge
+    analytic_intent: Reconcile a start total through positive and negative drivers to an end total.
+    question: Which drivers explain the change from start to end, and do they reconcile?
+    diagnostic_trigger: Start total + signed deltas + end total (optional subtotals).
+    required_columns: [step, value_or_delta, type]
+    primary: B1
+    fallback: B7
+    avoid_when: Deltas are a single sum with no identified drivers (use B4).
+    recommended_annotations: [connector_bridge, point_callout]
+    narrative_hint: Lead with the largest driver and confirm the arithmetic identity.
+  - id: two-dimensional-market-map
+    analytic_intent: Map market segments by size and share or sub-segment composition.
+    question: How is value distributed across segments and player shares within each segment?
+    diagnostic_trigger: Segment size defines column width; player or sub-segment share defines column height.
+    required_columns: [segment, player_or_subsegment, value_or_share]
+    primary: B2
+    fallback: A5
+    avoid_when: More than 7 segments or labels cannot fit columns without leaders.
+    recommended_annotations: [point_callout, span_bracket]
+    narrative_hint: Call out the widest and tallest cells and their combined share.
+  - id: before-after-peer-gap
+    analytic_intent: Show paired gaps between two observations across items.
+    question: Which items have the largest gap, and in whose favor?
+    diagnostic_trigger: 4-12 items x 2 paired observations (before/after, us/peer).
+    required_columns: [item, value_t0, value_t1]
+    primary: B3
+    fallback: B4
+    avoid_when: More than 15 items or gaps are mostly near zero (use sorted bars).
+    recommended_annotations: [point_callout, lineX]
+    narrative_hint: Sort by gap and label the largest positive or negative difference.
+  - id: single-period-ranking-with-context
+    analytic_intent: Rank entities for one period while showing companion metrics or ratings.
+    question: Which entities lead, and how do they compare on secondary KPIs or qualitative ratings?
+    diagnostic_trigger: 4-10 ranked entities plus 2-4 companion metrics or ratings.
+    required_columns: [entity, primary_metric, companion_metrics...]
+    primary: B4
+    fallback: B3
+    avoid_when: Companion metrics have incompatible scales and need separate exhibits.
+    recommended_annotations: [lineY, span_bracket, point_callout]
+    narrative_hint: Lead with the top-ranked entity and one surprising companion-metric contrast.
+  - id: continuous-time-series-regime
+    analytic_intent: Show a continuous trend with forecast windows, event shocks, or multi-series comparison.
+    question: How has the series evolved, and what changed at key events or in the forecast window?
+    diagnostic_trigger: At least 8 periods with forecast range, shock annotation, or multiple series.
+    required_columns: [period, series, value]
+    primary: B5
+    fallback: B4
+    avoid_when: Fewer than 5 periods or values are categorical rather than continuous.
+    recommended_annotations: [lineX, rangeX, lineY, point_callout]
+    narrative_hint: Annotate the inflection point and label series directly at the right edge.
+  - id: volume-weighted-marginal-economics
+    analytic_intent: Rank opportunities by unit cost or return while showing available volume.
+    question: Which opportunities clear the hurdle first, and how much volume do they carry?
+    diagnostic_trigger: Each item has both capacity volume q_i and unit cost or ROI c_i.
+    required_columns: [item, unit_cost_or_roi, volume]
+    primary: B6
+    fallback: B4
+    avoid_when: Volume is unavailable or uniform across items (use sorted bars).
+    recommended_annotations: [lineY, span_bracket, connector_bridge]
+    narrative_hint: Draw the hurdle line and state cumulative volume and savings above it.
+  - id: bi-directional-sentiment-variance
+    analytic_intent: Compare favorable and unfavorable contributions around a zero baseline.
+    question: What is the net position after offsetting positive and negative components?
+    diagnostic_trigger: Signed net score, survey percentage, or win-loss variance centered on zero.
+    required_columns: [category, positive_value, negative_value, net_optional]
+    primary: B7
+    fallback: A3
+    avoid_when: All values share one sign (use B4).
+    recommended_annotations: [lineX, lineY, point_callout]
+    narrative_hint: Lead with the net score and the two categories that drive it most.
+  - id: financial-formula-decomposition
+    analytic_intent: Decompose a financial or operating KPI through a multiplicative or additive driver tree.
+    question: Which drivers explain the KPI level or variance, and do the formulas reconcile?
+    diagnostic_trigger: Multi-level metric equation such as ROIC, LTV/CAC, or profit bridge.
+    required_columns: [node_id, parent_id, metric, current_value, base_value, operator]
+    primary: B8
+    fallback: B1
+    avoid_when: Qualitative factors dominate and have no defensible arithmetic relationship (use F6 cascade-tree).
+    recommended_annotations: [point_callout, span_bracket]
+    narrative_hint: Show the two or three drivers with the largest contribution to the variance.
+  - id: multi-segment-variance-bridge
+    analytic_intent: Reconcile a start total to an end total while showing business-unit or sub-segment composition inside each bridge pillar.
+    question: Which business units or sub-segments drove each step of the variance bridge?
+    diagnostic_trigger: Waterfall steps where each pillar splits into 2-6 stacked sub-segments with optional subtotals.
+    required_columns: [step, type, segment_id, segment_value]
+    primary: B1b
+    fallback: B1
+    avoid_when: Each step has only a single scalar delta (use B1).
+    recommended_annotations: [sloped_cagr_arrow, total_diff_arrow, level_diff_arrow]
+    narrative_hint: Highlight the single largest sub-segment contributor and bridge total variance with a right-rail arrow.
+  - id: variable-width-margin-profile
+    analytic_intent: Compare unit economics or profitability (including negative loss-making units) weighted by volume or revenue share.
+    question: Which volume-bearing segments earn above or below the weighted average, and which dip into losses?
+    diagnostic_trigger: Each unit has positive volume (width) and signed unit metric or margin (height), optionally negative.
+    required_columns: [unit, volume, metric]
+    primary: B2b
+    fallback: B6
+    avoid_when: Columns decompose 100% shares with no negative values (use B2).
+    recommended_annotations: [avg_value_pointer, total_diff_arrow]
+    narrative_hint: Trace the stepped skyline across units and call out volume above versus below the Ø weighted average.
+  - id: paired-center-spine-comparison
+    analytic_intent: Compare two distinct metrics side-by-side per entity around a shared center label spine.
+    question: Where do two paired shares or metrics (such as Opex share vs Gross Profit share) diverge most?
+    diagnostic_trigger: 4-12 entities x 2 non-negative metrics to contrast symmetrically left and right of entity names.
+    required_columns: [entity, metric_left, metric_right]
+    primary: B7b
+    fallback: B7
+    avoid_when: Values are signed positive/negative components of one net total (use B7).
+    recommended_annotations: [point_callout, avg_value_pointer]
+    narrative_hint: Call out entities with the largest asymmetry between left and right bars.
+  - id: executive-swimlane-roadmap
+    analytic_intent: Present a multi-workstream consulting implementation timeline with phase chevrons, decision gates, owners, and Harvey Ball status.
+    question: What is the critical-path schedule across workstreams, upcoming decision gates, and current execution status?
+    diagnostic_trigger: 3-10 workstreams or tasks spanning quarters/months with milestones, Today marker, and owner/status columns.
+    required_columns: [workstream, task, start, end, lead_optional, status_optional]
+    primary: B9
+    fallback: B4
+    avoid_when: Pure conceptual stage model without calendar dates or durations (use F5 stage-chain-chevron).
+    recommended_annotations: [rangeX, lineX, point_callout]
+    narrative_hint: Anchor attention on the Today dashed line, next steering-committee gate, and off-track Harvey Balls.
+
+comparison_annotations:
+  sloped_cagr_arrow:
+    purpose: Sloped compound annual growth rate vector spanning non-adjacent or chained periods while preserving exact geometric slope.
+    geometry: Uniform vertical lift clearing intermediate peaks by >=10pt, 0.65pt vertical risers, 0.85pt sloped triangle-arrow shaft, white-masked lozenge pill.
+    applicable_to: [A5, B1, B1b, B5]
+  total_diff_arrow:
+    purpose: Right-rail vertical variance bridge between two column totals with horizontal projection lines.
+    geometry: 0.5pt horizontal projection hairlines, 0.85pt vertical triangle-arrow vector, white-masked pill centered or offset +6pt when span < 22pt.
+    applicable_to: [A5, B1, B1b, B2, B2b]
+  level_diff_arrow:
+    purpose: Intra-stack segment-to-segment variance bridge binding colA:segK to colB:segK.
+    geometry: Identical visual grammar to total_diff_arrow anchored on stacked sub-segment edges.
+    applicable_to: [A5, B1b, B2]
+  avg_value_pointer:
+    purpose: Weighted average or hurdle reference line with inward solid triangle edge pointer (◀ Ø).
+    geometry: 0.65pt horizontal or vertical reference line, 5.5pt filled inward triangle pointer, bold tabular Ø label at plot edge + 8pt.
+    applicable_to: [A4, B1, B2b, B5, B6, B7b]
+  axis_break:
+    purpose: Parallel slash scale-discontinuity mask (//) across an axis spine or outlier bar body with explicit Gate 2 Lie-Factor exemption.
+    geometry: 4.5pt white parallelogram rotated -22deg flanked by two 0.85pt parallel dark strokes extending 3.5pt beyond edges.
+    applicable_to: [A4, A6, B1, B1b, B2b, B6]
+
+archetypes:
+  A1:
+    id: A1
+    name: rank-bump-cards
+    group: A
+    family: signature
+    visual_form: Ranked trajectory cards with circular value badges and orthogonal hairline connectors.
+    use_for: Multi-period ranking trajectories with 3-5 periods and 4-8 entities.
+    required_fields: [period, entity, rank_or_value]
+    encodings:
+      - Card vertical position encodes rank.
+      - Circular badge encodes the current value or score.
+      - Connector lane encodes tracked entity movement between adjacent periods.
+    density_ceiling: "5 periods x 8 ranks; one card per entity-period."
+    recommended_annotations: [span_bracket, point_callout]
+    anti_patterns:
+      - Connecting more than 8 entities creates unreadable crossings.
+      - Using card color without a semantic rank or severity scale.
+    fallback: B3
+  A2:
+    id: A2
+    name: bubble-4d-matrix
+    group: A
+    family: signature
+    visual_form: Square 4D scatter plot with area-scaled bubbles and a five-tier sequential fill ramp.
+    use_for: Positioning entities on two continuous axes with size and an ordinal maturity dimension.
+    required_fields: [entity, x_value, y_value, size_value, tier]
+    encodings:
+      - X and Y axes encode continuous measures.
+      - Bubble area encodes magnitude with strict square-root radius scaling.
+      - Fill tier encodes the fourth ordinal score.
+    density_ceiling: "Up to 30 bubbles inside a 1:1 plot frame; direct-label focal entities only."
+    recommended_annotations: [point_callout, rangeX, lineX]
+    anti_patterns:
+      - Linear radius scaling exaggerates large values.
+      - Unlabeled dense clusters without leader lines.
+      - Using area without a size legend.
+    fallback: B4
+  A3:
+    id: A3
+    name: rounded-tile-heatmap
+    group: A
+    family: signature
+    visual_form: Borderless micro-rounded matrix tiles with dual-line value and share labels.
+    use_for: Categorical cross-tabs with marginal totals and percentage shares.
+    required_fields: [row, column, value, share_optional]
+    encodings:
+      - Fill luminance encodes intensity tier.
+      - Tile dual-line text encodes value and parenthetical share.
+      - Recessed header and total tiles separate margins from analysis cells.
+    density_ceiling: "6 rows x 6 columns; 3.5pt white gutters."
+    recommended_annotations: [point_callout, span_bracket]
+    anti_patterns:
+      - Table borders overlaid on tiles.
+      - Dark text on dark focal tiles without contrast checking.
+      - Missing row and column totals for share interpretation.
+    fallback: B4
+  A4:
+    id: A4
+    name: grouped-hairline-lollipop
+    group: A
+    family: signature
+    visual_form: High-density grouped vertical hairline stems with circular heads and per-group mean dashes.
+    use_for: Dense multi-group benchmarks with 6-12 categories x 3-6 series.
+    required_fields: [category, series, value]
+    encodings:
+      - Stem height encodes value from the zero baseline.
+      - Head color encodes series.
+      - Dashed horizontal line encodes per-group mean or explicit benchmark.
+    density_ceiling: "12 categories x 6 series (72 stems max)."
+    recommended_annotations: [lineY, point_callout]
+    anti_patterns:
+      - Clustered bars at this density become visual sludge.
+      - Omitting the zero baseline on vertical stems.
+    fallback: B4
+  A5:
+    id: A5
+    name: stacked-alluvial-flow
+    group: A
+    family: signature
+    visual_form: Multi-period 100% or absolute stacked pillars linked by translucent cubic-Bezier flow ribbons.
+    use_for: Structural mix migration across 2-4 periods with share components.
+    required_fields: [period, component, share, absolute_total_optional]
+    encodings:
+      - Pillar segment height encodes share or absolute value.
+      - Ribbon thickness and slope encode component transfer between periods.
+      - Synced side table or bottom strip carries absolute totals.
+    density_ceiling: "4 periods x 7 components; ribbon opacity 32 percent."
+    recommended_annotations: [connector_bridge, lineX]
+    anti_patterns:
+      - Too many tiny components create ribbon spaghetti.
+      - Showing ribbon flow without consistent component ordering.
+    fallback: B2
+  A6:
+    id: A6
+    name: nested-area-multiplier
+    group: A
+    family: signature
+    visual_form: Bottom-left nested proportional squares with a diagonal multiplier vector and callout.
+    use_for: Extreme magnitude or ratio disparities where linear bars collapse.
+    required_fields: [facet_or_pair, large_value, small_value]
+    encodings:
+      - Outer square side scales with sqrt(large_value).
+      - Inner square side scales with sqrt(small_value / large_value).
+      - Diagonal vector and callout encode the multiplier.
+    density_ceiling: "1-4 paired facets; inner square minimum 0.14 inch."
+    recommended_annotations: [point_callout, span_bracket]
+    anti_patterns:
+      - Linear side lengths instead of square-root area scaling.
+      - Hiding the inner value when clamped for legibility.
+    fallback: B4
+  B1:
+    id: B1
+    name: waterfall-bridge
+    group: B
+    family: classic
+    visual_form: Sequential variance bridge with start total, signed deltas, optional subtotals, and end total.
+    use_for: Profit, revenue, cost, or KPI reconciliation bridges.
+    required_fields: [step, value_or_delta, type]
+    encodings:
+      - Bar height encodes magnitude from the running total baseline.
+      - Color polarity encodes positive versus negative delta.
+      - Dashed step connectors link running totals.
+    density_ceiling: "4-10 drivers plus start/end totals."
+    recommended_annotations: [connector_bridge, point_callout]
+    anti_patterns:
+      - Unreconciled start plus deltas not equaling end.
+      - Mixing totals and deltas on the same polarity color without labels.
+    fallback: B7
+  B2:
+    id: B2
+    name: marimekko
+    group: B
+    family: classic
+    visual_form: Two-dimensional area decomposition with column width encoding total and height encoding share.
+    use_for: Market maps, segment x player tables, and two-dimensional share decomposition.
+    required_fields: [segment, player_or_subsegment, value_or_share]
+    encodings:
+      - Column width encodes segment total.
+      - Segment height encodes share within the column.
+      - Area encodes absolute value.
+    density_ceiling: "7 columns x 8 sub-segments with margin callouts for thin cells."
+    recommended_annotations: [point_callout, span_bracket]
+    anti_patterns:
+      - Equal-width columns with share-only values.
+      - Labels crammed into cells below minimum legibility size.
+    fallback: A5
+  B3:
+    id: B3
+    name: dumbbell-gap
+    group: B
+    family: classic
+    visual_form: Horizontal paired dots joined by a connecting bar, sorted by gap, with right-edge delta badges.
+    use_for: Before/after, us/peer, or target/actual gaps across 4-12 items.
+    required_fields: [item, value_t0, value_t1]
+    encodings:
+      - Horizontal position encodes value.
+      - Connector length and badge encode gap size and direction.
+      - Dot style distinguishes baseline versus current observation.
+    density_ceiling: "12 rows; one pair per item."
+    recommended_annotations: [point_callout, lineX]
+    anti_patterns:
+      - Unsorted gaps that hide the largest movers.
+      - Omitting which dot is baseline versus current.
+    fallback: B4
+  B4:
+    id: B4
+    name: bar-table-combo
+    group: B
+    family: classic
+    visual_form: Sorted horizontal bars with direct end labels paired with a y-locked borderless metric or rating table.
+    use_for: Single-period ranking with companion KPIs, deltas, or 0-4 rating balls.
+    required_fields: [entity, primary_metric, companion_metrics...]
+    encodings:
+      - Bar length encodes the primary ranking metric.
+      - Right columns encode companion metrics, deltas, or ratings.
+      - Benchmark bar encodes an average or target reference.
+    density_ceiling: "4-10 entities and 2-4 companion metric columns."
+    recommended_annotations: [lineY, span_bracket, point_callout]
+    anti_patterns:
+      - Horizontal bars with truncated non-zero baselines.
+      - Too many companion columns collapsing y-lock alignment.
+    fallback: B3
+  B5:
+    id: B5
+    name: economist-line-band
+    group: B
+    family: classic
+    visual_form: Clean multi-series line chart with horizontal gridlines, right-edge direct labels, and shaded forecast or regime bands.
+    use_for: Continuous time series with forecast windows, event shocks, or multi-series comparison.
+    required_fields: [period, series, value]
+    encodings:
+      - X axis encodes time; Y axis encodes value.
+      - Line thickness and color distinguish focal from context series.
+      - Shaded band encodes forecast, target corridor, or recession regime.
+    density_ceiling: "Up to 5 series and 24 periods; direct-label series at right edge."
+    recommended_annotations: [lineX, rangeX, rangeY, lineY, point_callout]
+    anti_patterns:
+      - Heavy vertical gridlines and boxed chart frames.
+      - Legend boxes when direct labels fit.
+      - Forecast series visually indistinguishable from actuals.
+    fallback: B4
+  B6:
+    id: B6
+    name: cost-curve
+    group: B
+    family: classic
+    visual_form: Ascending marginal cost or ROI curve with bubble-width bars, hurdle line, and span bracket.
+    use_for: Resource allocation, marginal abatement, and volume-weighted ROI decisions.
+    required_fields: [item, unit_cost_or_roi, volume]
+    encodings:
+      - Bar height encodes unit cost or ROI.
+      - Bar width encodes volume.
+      - Hurdle line marks price, cost of capital, or approval threshold.
+    density_ceiling: "Up to 20 opportunities; leader labels for narrow bars."
+    recommended_annotations: [lineY, span_bracket, connector_bridge]
+    anti_patterns:
+      - Sorting by name rather than unit cost or ROI.
+      - Ignoring volume in the bar width.
+    fallback: B4
+  B7:
+    id: B7
+    name: diverging-bar
+    group: B
+    family: classic
+    visual_form: Bi-directional horizontal or vertical bars centered on a zero spine with net-score column.
+    use_for: Sentiment, win/loss, net variance, or positive/negative contribution analysis.
+    required_fields: [category, positive_value, negative_value, net_optional]
+    encodings:
+      - Direction from zero encodes favorable versus unfavorable.
+      - Bar length encodes magnitude.
+      - Net-score column encodes the combined result.
+    density_ceiling: "4-12 categories; balanced axis range on both sides."
+    recommended_annotations: [lineX, lineY, point_callout]
+    anti_patterns:
+      - Asymmetric axis scales that visually distort net balance.
+      - Stacking unrelated positive and negative categories without sorting.
+    fallback: A3
+  B8:
+    id: B8
+    name: quant-driver-tree
+    group: B
+    family: classic
+    visual_form: Left-to-right metric tree with driver cards, arithmetic operator badges, and orthogonal elbows.
+    use_for: Financial or operating formula decomposition validated by arithmetic checks.
+    required_fields: [node_id, parent_id, metric, current_value, base_value, operator]
+    encodings:
+      - Tree depth encodes formula hierarchy.
+      - Card text encodes metric name, current value, and delta versus base.
+      - Operator badge encodes multiplication, addition, subtraction, or division.
+    density_ceiling: "2-3 driver levels; 12-18 leaf cards max."
+    recommended_annotations: [point_callout, span_bracket]
+    anti_patterns:
+      - Unreconciled parent and child arithmetic.
+      - Mixing qualitative labels into a quantitative formula tree.
+    fallback: B1
+  B1b:
+    id: B1b
+    name: segmented-waterfall
+    group: B
+    family: advanced
+    visual_form: Multi-segment stacked waterfall bridge where each pillar decomposes into consistently colored sub-segments linked by 0.5pt dotted step hairlines.
+    use_for: BU-level or sub-segment profit, revenue, and cost variance bridges with optional subtotals.
+    required_fields: [step, type, segment_id, segment_value]
+    encodings:
+      - Sub-segment height encodes exact signed contribution on a linear scale.
+      - Canonical segment_id fill color stays consistent across all pillars.
+      - Dotted 0.5pt step connectors link cumulative running totals across pillars.
+    density_ceiling: "4-8 pillars x 2-5 sub-segments; 0.8pt white seams."
+    recommended_annotations: [sloped_cagr_arrow, total_diff_arrow, level_diff_arrow]
+    anti_patterns:
+      - Double-counting subtotal pillars onto running_total.
+      - Recoloring the same segment_id differently across pillars.
+    fallback: B1
+  B2b:
+    id: B2b
+    name: unit-mekko
+    group: B
+    family: advanced
+    visual_form: Variable-width x variable-height (Submarine) Mekko with explicit y=0 baseline supporting negative columns, 1.25pt stepped skyline contour, and ◀ Ø weighted-average pointer.
+    use_for: Profitability, unit margin, or return-on-capital profiles weighted by volume or revenue share.
+    required_fields: [unit, volume, metric]
+    encodings:
+      - Column width encodes volume share.
+      - Column height relative to y=0 encodes signed unit metric (negative dips below zero).
+      - Continuous 1.25pt stepped skyline traces unit tops; ◀ Ø pointer marks weighted average.
+    density_ceiling: "4-12 volume-weighted units with staggered non-overlapping callouts."
+    recommended_annotations: [avg_value_pointer, total_diff_arrow]
+    anti_patterns:
+      - Hiding negative loss-making units by clamping y to zero.
+      - Equal-width bars that disguise volume concentration.
+    fallback: B6
+  B7b:
+    id: B7b
+    name: butterfly-tornado
+    group: B
+    family: advanced
+    visual_form: Center-spine paired horizontal comparison with Metric A growing leftward, Metric B growing rightward, and direct tabular values outside bar tips.
+    use_for: Side-by-side comparison of two non-negative metrics per entity (e.g., Opex share vs Gross Profit share).
+    required_fields: [entity, metric_left, metric_right]
+    encodings:
+      - Shared center spine anchors entity names.
+      - Left bar length encodes Metric A; right bar length encodes Metric B.
+      - Direct outer tabular numerals eliminate axis-reading friction.
+    density_ceiling: "4-12 entities; center spine 110-150pt."
+    recommended_annotations: [point_callout, avg_value_pointer]
+    anti_patterns:
+      - Crowding long entity names into a narrow spine without wrapping.
+      - Using butterfly bars when a single signed net total is the real message (use B7).
+    fallback: B7
+  B9:
+    id: B9
+    name: consulting-gantt
+    group: B
+    family: advanced
+    visual_form: Executive swimlane Gantt with 2-tier Quarter/Month header, alternating recessed rows, phase chevron bars, sub-task rounded bars with date pills, rangeX event window, dashed Today line, bottom Decision gates row (▲ / focal ■), and Y-synced Lead | Status (true circular-wedge Harvey Ball) columns.
+    use_for: Implementation roadmaps, PMO steering-committee schedules, and multi-workstream transformation plans.
+    required_fields: [workstream, task, start, end, lead_optional, status_optional]
+    encodings:
+      - Horizontal bar span encodes exact calendar duration on a linear time axis.
+      - Chevron vs rounded bar distinguishes phase headers from sub-tasks.
+      - True circular-wedge Harvey Ball (0..4 quarters) encodes execution status.
+    density_ceiling: "3-10 workstream rows across 1-4 quarters with 2-6 decision gates."
+    recommended_annotations: [rangeX, lineX, point_callout]
+    anti_patterns:
+      - Rendering Harvey Balls as 4 separate horizontal dots instead of true pie sectors.
+      - Overlapping milestone labels or unaligned Lead/Status columns.
+    fallback: B4

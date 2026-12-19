@@ -1,0 +1,45 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: mece-issue-tree
+title: MECE Issue Tree
+version: 1.0.0
+tags:
+  - mece
+  - issue-tree
+  - problem-structuring
+  - hypothesis
+framework_spec:
+  topology_id: cascade-tree
+  reporting_chapter: Diagnosis (问题诊断)
+  focal_slot_rule: The core question root is focal; branches must partition it without overlap or
+    gap.
+  capacity:
+    min_nodes: 4
+    max_nodes: 24
+    max_chars_per_node: 36
+  slots:
+    - slot_id: root
+      role: root
+      default_label: Core Question to Resolve
+      emphasis: true
+    - slot_id: branch-1
+      role: branch
+      default_label: Mutually Exclusive Bucket 1
+    - slot_id: branch-2
+      role: branch
+      default_label: Mutually Exclusive Bucket 2
+    - slot_id: branch-3
+      role: branch
+      default_label: Mutually Exclusive Bucket 3
+    - slot_id: leaf-evidence
+      role: leaf
+      default_label: Answerable Evidence Question
+    - slot_id: leaf-test
+      role: leaf
+      default_label: Test, Data Source & Owner
+    - slot_id: operator
+      role: operator
+      default_label: MECE Partition (+)

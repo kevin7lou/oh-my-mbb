@@ -1,0 +1,48 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: strategy-house
+title: Strategy House
+version: 1.0.0
+tags:
+  - strategy
+  - corporate-strategy
+  - value-proposition
+  - operating-logic
+framework_spec:
+  topology_id: temple-house
+  reporting_chapter: Strategy Synthesis (策略方案)
+  focal_slot_rule: The single roof banner carries the focal fill; pillars stay primary ink and foundations
+    use the whisper surface.
+  capacity:
+    min_nodes: 6
+    max_nodes: 12
+    max_chars_per_node: 56
+  slots:
+    - slot_id: roof
+      role: roof
+      default_label: Vision, Mission & Value Proposition
+      emphasis: true
+    - slot_id: pillar-1
+      role: pillar
+      default_label: Where to Play — Market & Segment Choices
+    - slot_id: pillar-2
+      role: pillar
+      default_label: How to Win — Differentiated Value Drivers
+    - slot_id: pillar-3
+      role: pillar
+      default_label: Capabilities & Assets Required
+    - slot_id: pillar-4
+      role: pillar
+      default_label: Management Systems & Metrics
+    - slot_id: foundation-1
+      role: foundation
+      default_label: Culture, Talent & Leadership
+    - slot_id: foundation-2
+      role: foundation
+      default_label: Governance, Capital & Risk
+    - slot_id: rail
+      role: rail
+      default_label: Strategic Bets, Trade-offs & Open Risks

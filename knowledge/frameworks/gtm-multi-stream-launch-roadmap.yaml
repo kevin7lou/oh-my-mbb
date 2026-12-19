@@ -1,0 +1,51 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: gtm-multi-stream-launch-roadmap
+title: GTM Multi-Stream Launch Roadmap
+version: 1.0.0
+tags:
+  - go-to-market
+  - launch
+  - roadmap
+  - workstreams
+framework_spec:
+  topology_id: stage-chain-chevron
+  reporting_chapter: Roadmap (路线规划)
+  focal_slot_rule: The scale stage carries focal emphasis as the value inflection point; gates mark
+    go/no-go diamonds.
+  capacity:
+    min_nodes: 4
+    max_nodes: 12
+    max_chars_per_node: 34
+  slots:
+    - slot_id: stage-foundation
+      role: stage
+      default_label: Foundation — Positioning & Readiness
+    - slot_id: stage-pilot
+      role: stage
+      default_label: Pilot — Prove the Motion
+    - slot_id: stage-scale
+      role: stage
+      default_label: Scale — Repeatable Demand
+      emphasis: true
+    - slot_id: stage-sustain
+      role: stage
+      default_label: Sustain — Optimize & Expand
+    - slot_id: lane-product
+      role: swimlane
+      default_label: Product & Packaging
+    - slot_id: lane-marketing
+      role: swimlane
+      default_label: Marketing & Demand Generation
+    - slot_id: lane-sales
+      role: swimlane
+      default_label: Sales Enablement & Channel
+    - slot_id: gate-pilot
+      role: gate
+      default_label: Pilot Exit Gate
+    - slot_id: gate-scale
+      role: gate
+      default_label: Scale Readiness Gate

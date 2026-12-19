@@ -1,0 +1,53 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: initiative-feasibility-impact-scorecard
+title: Initiative Feasibility vs Impact Scorecard
+version: 1.0.0
+tags:
+  - prioritization
+  - feasibility
+  - impact
+  - portfolio-sequencing
+framework_spec:
+  topology_id: comparison-scorecard
+  reporting_chapter: Roadmap (路线规划)
+  focal_slot_rule: The top-ranked initiative row is focal; the rest recede so sequencing is unambiguous.
+  capacity:
+    min_nodes: 4
+    max_nodes: 20
+    max_chars_per_node: 30
+  slots:
+    - slot_id: criterion-impact
+      role: criterion
+      default_label: Strategic Impact
+    - slot_id: criterion-feasibility
+      role: criterion
+      default_label: Feasibility & Dependencies
+    - slot_id: criterion-time
+      role: criterion
+      default_label: Time to Value
+    - slot_id: criterion-capital
+      role: criterion
+      default_label: Capital & Resource Intensity
+    - slot_id: option-a
+      role: option
+      default_label: Initiative A
+      emphasis: true
+    - slot_id: option-b
+      role: option
+      default_label: Initiative B
+    - slot_id: option-c
+      role: option
+      default_label: Initiative C
+    - slot_id: option-d
+      role: option
+      default_label: Initiative D
+    - slot_id: score-cell
+      role: score_cell
+      default_label: Weighted Composite Score
+    - slot_id: status-pill
+      role: status_pill
+      default_label: Prioritize / Sequence / Defer

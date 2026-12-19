@@ -1,0 +1,48 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: roic-dupont-value-tree
+title: ROIC / DuPont Value Tree
+version: 1.0.0
+tags:
+  - roic
+  - dupont
+  - value-drivers
+  - financial-analysis
+framework_spec:
+  topology_id: cascade-tree
+  reporting_chapter: Business Review (经营数据)
+  focal_slot_rule: The ROIC root is focal; margin and turnover branches sit one tier below in primary
+    ink.
+  capacity:
+    min_nodes: 6
+    max_nodes: 20
+    max_chars_per_node: 32
+  slots:
+    - slot_id: root
+      role: root
+      default_label: Return on Invested Capital (ROIC)
+      emphasis: true
+    - slot_id: branch-margin
+      role: branch
+      default_label: NOPAT Margin
+    - slot_id: branch-turnover
+      role: branch
+      default_label: Invested Capital Turnover
+    - slot_id: leaf-revenue
+      role: leaf
+      default_label: Revenue
+    - slot_id: leaf-cost
+      role: leaf
+      default_label: Operating Cost Base
+    - slot_id: leaf-working-capital
+      role: leaf
+      default_label: Working Capital
+    - slot_id: leaf-fixed-capital
+      role: leaf
+      default_label: Fixed & Intangible Capital
+    - slot_id: operator
+      role: operator
+      default_label: Margin × Turnover (×)

@@ -1,0 +1,51 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: operating-model-temple
+title: Operating Model Temple
+version: 1.0.0
+tags:
+  - operating-model
+  - organization
+  - process
+  - governance
+framework_spec:
+  topology_id: temple-house
+  reporting_chapter: Organization & Operating Model (组织机制)
+  focal_slot_rule: The roof banner is the only focal element; the five pillars read as equal-weight
+    structural columns.
+  capacity:
+    min_nodes: 7
+    max_nodes: 14
+    max_chars_per_node: 48
+  slots:
+    - slot_id: roof
+      role: roof
+      default_label: Strategic Intent & Service Promise
+      emphasis: true
+    - slot_id: pillar-process
+      role: pillar
+      default_label: Core & Enabling Processes
+    - slot_id: pillar-people
+      role: pillar
+      default_label: Roles, Skills & Capacity
+    - slot_id: pillar-technology
+      role: pillar
+      default_label: Systems & Automation
+    - slot_id: pillar-data
+      role: pillar
+      default_label: Data Ownership & Quality
+    - slot_id: pillar-performance
+      role: pillar
+      default_label: Performance Management & Incentives
+    - slot_id: foundation-1
+      role: foundation
+      default_label: Governance & Decision Rights
+    - slot_id: foundation-2
+      role: foundation
+      default_label: Culture & Ways of Working
+    - slot_id: rail
+      role: rail
+      default_label: Value Realization & Cost-to-Serve

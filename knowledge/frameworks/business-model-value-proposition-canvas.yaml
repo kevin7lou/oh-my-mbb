@@ -1,0 +1,54 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: business-model-value-proposition-canvas
+title: Business Model / Value Proposition Canvas
+version: 1.0.0
+tags:
+  - business-model
+  - canvas
+  - value-proposition
+  - unit-economics
+framework_spec:
+  topology_id: structured-bento-canvas
+  reporting_chapter: Strategy Synthesis (策略方案)
+  focal_slot_rule: The value-proposition zone is the hero tile; the eight supporting blocks wrap it
+    asymmetrically.
+  capacity:
+    min_nodes: 9
+    max_nodes: 14
+    max_chars_per_node: 36
+  slots:
+    - slot_id: zone-hero
+      role: zone_hero
+      default_label: Value Proposition
+      emphasis: true
+    - slot_id: zone-segments
+      role: zone_support
+      default_label: Customer Segments
+    - slot_id: zone-channels
+      role: zone_support
+      default_label: Channels
+    - slot_id: zone-relationships
+      role: zone_support
+      default_label: Customer Relationships
+    - slot_id: zone-revenue
+      role: zone_support
+      default_label: Revenue Streams
+    - slot_id: zone-resources
+      role: zone_support
+      default_label: Key Resources
+    - slot_id: zone-activities
+      role: zone_support
+      default_label: Key Activities
+    - slot_id: zone-partners
+      role: zone_support
+      default_label: Key Partnerships
+    - slot_id: zone-costs
+      role: zone_support
+      default_label: Cost Structure
+    - slot_id: zone-footer
+      role: zone_footer
+      default_label: Unit Economics & Viability Check

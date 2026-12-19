@@ -1,0 +1,48 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: stakeholder-influence-map
+title: Stakeholder Influence Map
+version: 1.0.0
+tags:
+  - stakeholders
+  - influence
+  - engagement
+  - change-management
+framework_spec:
+  topology_id: hub-and-network
+  reporting_chapter: Organization & Operating Model (组织机制)
+  focal_slot_rule: The decision owner at the hub is focal; satellites are sized by influence, not
+    by emphasis fill.
+  capacity:
+    min_nodes: 5
+    max_nodes: 12
+    max_chars_per_node: 40
+  slots:
+    - slot_id: hub
+      role: hub
+      default_label: Decision Owner & Mandate
+      emphasis: true
+    - slot_id: sat-champion
+      role: satellite
+      default_label: Champion — Actively Advocates
+    - slot_id: sat-economic
+      role: satellite
+      default_label: Economic Buyer — Holds the Budget
+    - slot_id: sat-technical
+      role: satellite
+      default_label: Technical Evaluator — Sets the Bar
+    - slot_id: sat-user
+      role: satellite
+      default_label: End User — Lives the Change
+    - slot_id: sat-blocker
+      role: satellite
+      default_label: Blocker — Can Veto or Stall
+    - slot_id: sat-regulator
+      role: satellite
+      default_label: Regulator & External Body
+    - slot_id: bracket
+      role: feedback_bracket
+      default_label: Influence × Interest Engagement Plan

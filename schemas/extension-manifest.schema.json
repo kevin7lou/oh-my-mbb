@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oh-my-mbb.local/schemas/extension-manifest.schema.json",
+  "title": "oh-my-mbb Open Extension Manifests (Themes, Methods, Frameworks & Crystallized SOPs)",
+  "description": "Hot-pluggable extension contracts discovered dynamically under knowledge/ without modifying core Python engine code.",
+  "type": "object",
+  "required": ["schema_version", "extension_kind", "id", "title"],
+  "properties": {
+    "schema_version": { "const": "oh-my-mbb.extension.v1" },
+    "extension_kind": {
+      "enum": [
+        "theme-profile",
+        "methodology-card",
+        "conceptual-framework",
+        "chart-archetype-spec",
+        "crystallized-sop-skill"
+      ]
+    },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string" },
+    "version": { "type": "string", "default": "1.0.0" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "theme_spec": {
+      "type": "object",
+      "properties": {
+        "base_profile": {
+          "enum": ["mbb-economist-hybrid", "mbb-classic", "economist-editorial", "monochrome-minimal"]
+        },
+        "brand_seed_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "canvas_ground_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "recessed_surface_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "headline_latin": { "type": "string" },
+            "headline_ea": { "type": "string" },
+            "body_latin": { "type": "string" },
+            "body_ea": { "type": "string" }
+          }
+        },
+        "client_master_pptx": { "type": "string" }
+      }
+    },
+    "methodology_spec": {
+      "description": "RIA-TV++ distilled consulting capability card header.",
+      "type": "object",
+      "required": ["triggers", "anti_scenarios", "decision_jobs"],
+      "properties": {
+        "source_work": { "type": "string" },
+        "triggers": { "type": "array", "items": { "type": "string" } },
+        "anti_scenarios": { "type": "array", "items": { "type": "string" } },
+        "decision_jobs": { "type": "array", "items": { "type": "string" } },
+        "depends_on": { "type": "array", "items": { "type": "string" } },
+        "contrasts_with": { "type": "array", "items": { "type": "string" } },
+        "recommended_visuals": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "framework_spec": {
+      "description": "Zero-code conceptual framework bound to 1 of the 8 Parametric Topology Solvers (F1..F8).",
+      "type": "object",
+      "required": ["topology_id", "slots", "capacity"],
+      "properties": {
+        "topology_id": {
+          "enum": [
+            "temple-house",
+            "matrix-grid",
+            "cyclic-flywheel",
+            "hub-and-network",
+            "stage-chain-chevron",
+            "cascade-tree",
+            "comparison-scorecard",
+            "structured-bento-canvas"
+          ]
+        },
+        "reporting_chapter": { "type": "string" },
+        "focal_slot_rule": { "type": "string" },
+        "capacity": {
+          "type": "object",
+          "properties": {
+            "min_nodes": { "type": "integer", "minimum": 2 },
+            "max_nodes": { "type": "integer", "maximum": 24 },
+            "max_chars_per_node": { "type": "integer" }
+          }
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot_id", "role", "default_label"],
+            "properties": {
+              "slot_id": { "type": "string" },
+              "role": { "type": "string" },
+              "default_label": { "type": "string" },
+              "emphasis": { "type": "boolean", "default": false }
+            }
+          }
+        }
+      }
+    },
+    "crystallized_sop_spec": {
+      "description": "Step 6 '做一次，会一生' crystallized analyst SOP bundle metadata.",
+      "type": "object",
+      "required": ["epistemic_status", "scope", "etl_entrypoint", "screening_rules_path", "slide_template_path"],
+      "properties": {
+        "epistemic_status": { "enum": ["candidate", "verified", "superseded"] },
+        "scope": { "type": "string", "examples": ["sop:monthly-qbr", "domain:saas", "global-user-taste"] },
+        "etl_entrypoint": { "type": "string" },
+        "screening_rules_path": { "type": "string" },
+        "slide_template_path": { "type": "string" },
+        "writing_rules_path": { "type": "string" },
+        "parent_version": { "type": "string" }
+      }
+    }
+  }
+}

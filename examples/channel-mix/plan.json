@@ -1,0 +1,67 @@
+{
+  "schema_version": "oh-my-mbb.engagement.v1",
+  "artifact_kind": "slide-compilation-plan",
+  "slides": [
+    {
+      "slide_id": "mix",
+      "role": "analytical",
+      "section_breadcrumb": "REVENUE REVIEW   /   CHANNEL MIX",
+      "spatial_grammar": "full-exhibit",
+      "status_sticker": "ILLUSTRATIVE",
+      "action_title": "Direct sales grew from 20% to 50% of revenue in two years",
+      "inline_entities": [
+        { "entity_type": "ratio_value", "raw_value": 0.2, "formatted_text": "20%", "evidence_id": "EV-001" },
+        { "entity_type": "ratio_value", "raw_value": 0.5, "formatted_text": "50%", "evidence_id": "EV-002" }
+      ],
+      "unit_line": {
+        "metric_bold": "Revenue by channel",
+        "unit": "% of annual sales",
+        "period": "FY23–FY25"
+      },
+      "exhibits": [
+        {
+          "exhibit_id": "share",
+          "kind": "quantitative-chart",
+          "archetype_id": "stacked-alluvial",
+          "data_ref": "mix.json",
+          "focal_keys": ["Direct"]
+        }
+      ],
+      "provenance_footer": "Source: Synthetic sales data · mix.json"
+    },
+    {
+      "slide_id": "bridge",
+      "role": "analytical",
+      "section_breadcrumb": "REVENUE REVIEW   /   GROWTH DRIVERS",
+      "spatial_grammar": "full-exhibit",
+      "status_sticker": "ILLUSTRATIVE",
+      "action_title": "A $30m gain in direct sales offset a $10m decline elsewhere",
+      "unit_line": {
+        "metric_bold": "Change in revenue by channel",
+        "unit": "USD millions",
+        "period": "FY24–FY25"
+      },
+      "exhibits": [
+        {
+          "exhibit_id": "movement",
+          "kind": "quantitative-chart",
+          "archetype_id": "waterfall-bridge",
+          "data_ref": "bridge.json"
+        }
+      ],
+      "inline_entities": [
+        { "entity_type": "delta_value", "raw_value": 30, "formatted_text": "$30m", "evidence_id": "EV-003" },
+        { "entity_type": "delta_value", "raw_value": -10, "formatted_text": "$10m", "evidence_id": "EV-004" }
+      ],
+      "formula_checks": [
+        {
+          "kind": "waterfall_bridge",
+          "metric": "FY25 revenue",
+          "inputs": { "start": 100, "deltas": [30, -2, -5, -3] },
+          "claimed": 120
+        }
+      ],
+      "provenance_footer": "Source: Synthetic sales data · bridge.json"
+    }
+  ]
+}

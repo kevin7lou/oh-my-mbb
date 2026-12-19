@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oh-my-mbb.local/schemas/scene-graph-ir.schema.json",
+  "title": "oh-my-mbb Canonical Vector Scene-Graph IR",
+  "description": "Renderer-neutral, sub-point exact intermediate representation compiled by mbb_core solvers and consumed simultaneously by pptx_target.py and svg_html_target.py.",
+  "type": "object",
+  "required": ["schema_version", "deck_id", "canvas", "style_fingerprint", "slides"],
+  "properties": {
+    "schema_version": { "const": "oh-my-mbb.scene-graph.v1" },
+    "deck_id": { "type": "string" },
+    "style_fingerprint": { "type": "string" },
+    "canvas": {
+      "type": "object",
+      "required": ["aspect_ratio", "width_pt", "height_pt", "ground_hex"],
+      "properties": {
+        "aspect_ratio": { "enum": ["16:9", "4:3", "1:1"] },
+        "width_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "height_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "ground_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SceneSlide" }
+    }
+  },
+  "$defs": {
+    "FramePt": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "minimum": 0 },
+        "h": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "DualScriptRun": {
+      "description": "Pre-tokenized Unicode run guaranteeing digits/Latin bind to latin_font and CJK binds to ea_font with italic=false enforced on CJK.",
+      "type": "object",
+      "required": ["text", "script", "latin_font", "ea_font", "size_pt", "color_hex"],
+      "properties": {
+        "text": { "type": "string" },
+        "script": { "enum": ["LATIN_NUMERAL", "CJK"] },
+        "latin_font": { "type": "string" },
+        "ea_font": { "type": "string" },
+        "size_pt": { "type": "number", "minimum": 6.5 },
+        "bold": { "type": "boolean", "default": false },
+        "italic": { "type": "boolean", "default": false },
+        "color_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "tracking_em": { "type": "number", "default": 0 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "script": { "const": "CJK" } } },
+          "then": { "properties": { "italic": { "const": false } } }
+        }
+      ]
+    },
+    "SceneNode": {
+      "type": "object",
+      "required": ["name", "kind", "frame"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Deterministic hierarchical address, e.g. s03.exhibit.main.ribbon_2"
+        },
+        "kind": {
+          "enum": [
+            "group",
+            "rect",
+            "round_tile",
+            "hairline_rule",
+            "oval",
+            "block_arc",
+            "bezier_path",
+            "textbox",
+            "native_chart_slot",
+            "svg_icon"
+          ]
+        },
+        "frame": { "$ref": "#/$defs/FramePt" },
+        "fill_hex": { "type": ["string", "null"], "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "fill_opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 1.0 },
+        "stroke_hex": { "type": ["string", "null"], "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "stroke_width_pt": { "type": "number", "minimum": 0, "default": 0 },
+        "stroke_dash": { "enum": ["solid", "dashed", "dotted"], "default": "solid" },
+        "corner_radius_pt": { "type": "number", "minimum": 0 },
+        "ooxml_round_adj": { "type": "integer", "minimum": 0, "maximum": 50000 },
+        "arc_params": {
+          "type": "object",
+          "properties": {
+            "start_deg": { "type": "number" },
+            "end_deg": { "type": "number" },
+            "inner_ratio": { "type": "number", "minimum": 0, "maximum": 0.95 }
+          }
+        },
+        "path_commands": {
+          "type": "array",
+          "description": "Exact vector commands lowered to <a:custGeom> in PPTX and <path d=...> in SVG.",
+          "items": {
+            "type": "object",
+            "required": ["cmd", "pts"],
+            "properties": {
+              "cmd": { "enum": ["M", "L", "C", "Z"] },
+              "pts": { "type": "array", "items": { "type": "number" } }
+            }
+          }
+        },
+        "arrow_start": { "enum": ["none", "triangle", "open"], "default": "none" },
+        "arrow_end": { "enum": ["none", "triangle", "open"], "default": "none" },
+        "rotation_deg": {
+          "type": "number",
+          "default": 0,
+          "description": "Clockwise rotation in degrees (lowered to OOXML a:xfrm/@rot = deg*60000 and SVG transform=rotate)."
+        },
+        "data_metric": {
+          "type": "object",
+          "description": "Quantitative ground-truth attachment enabling Gate 2 Tufte Lie-Factor verification in [0.98, 1.02].",
+          "required": ["raw_value", "axis"],
+          "properties": {
+            "raw_value": { "type": "number" },
+            "baseline_value": { "type": "number", "default": 0 },
+            "axis": { "enum": ["width", "height", "area", "x", "y"] },
+            "scale_span": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["runs"],
+            "properties": {
+              "align": { "enum": ["LEFT", "CENTER", "RIGHT"], "default": "LEFT" },
+              "leading_mult": { "type": "number", "default": 1.35 },
+              "space_before_pt": { "type": "number", "default": 0 },
+              "runs": { "type": "array", "items": { "$ref": "#/$defs/DualScriptRun" } }
+            }
+          }
+        },
+        "valign": { "enum": ["TOP", "MIDDLE", "BOTTOM"], "default": "TOP" },
+        "word_wrap": { "type": "boolean", "default": true },
+        "native_chart": {
+          "type": "object",
+          "description": "Excel-bound OpenXML <c:chart> payload when hybrid native chart carrier is active.",
+          "required": ["chart_kind", "categories", "series"],
+          "properties": {
+            "chart_kind": { "enum": ["bar_clustered", "column_clustered", "column_stacked_100", "line", "xy_scatter"] },
+            "categories": { "type": "array", "items": { "type": "string" } },
+            "series": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "values", "color_hex"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "values": { "type": "array", "items": { "type": ["number", "null"] } },
+                  "color_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+                  "number_format": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SceneNode" }
+        }
+      }
+    },
+    "SceneSlide": {
+      "type": "object",
+      "required": ["slide_id", "slide_number", "merkle_sha256", "nodes"],
+      "properties": {
+        "slide_id": { "type": "string" },
+        "slide_number": { "type": "integer", "minimum": 1 },
+        "merkle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "background_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "speaker_notes": { "type": "string" },
+        "nodes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SceneNode" }
+        }
+      }
+    }
+  }
+}

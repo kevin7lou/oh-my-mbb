@@ -1,0 +1,57 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: north-star-kpi-driver-tree
+title: North Star KPI Driver Tree
+version: 1.0.0
+tags:
+  - kpi
+  - north-star
+  - driver-tree
+  - metrics
+framework_spec:
+  topology_id: cascade-tree
+  reporting_chapter: Goal Decomposition (目标拆解)
+  focal_slot_rule: The North Star root node is the only focal element; every downstream node is a
+    decomposition of it.
+  capacity:
+    min_nodes: 6
+    max_nodes: 24
+    max_chars_per_node: 32
+  slots:
+    - slot_id: root
+      role: root
+      default_label: North Star Metric
+      emphasis: true
+    - slot_id: branch-acquisition
+      role: branch
+      default_label: Acquisition
+    - slot_id: branch-engagement
+      role: branch
+      default_label: Engagement
+    - slot_id: branch-monetization
+      role: branch
+      default_label: Monetization
+    - slot_id: leaf-new-users
+      role: leaf
+      default_label: New Users
+    - slot_id: leaf-activation
+      role: leaf
+      default_label: Activation Rate
+    - slot_id: leaf-weekly-active
+      role: leaf
+      default_label: Weekly Active Users
+    - slot_id: leaf-feature-depth
+      role: leaf
+      default_label: Feature Depth per Account
+    - slot_id: leaf-arpu
+      role: leaf
+      default_label: Average Revenue per User
+    - slot_id: leaf-expansion
+      role: leaf
+      default_label: Expansion & Net Revenue Retention
+    - slot_id: operator
+      role: operator
+      default_label: Multiplicative Decomposition (×)

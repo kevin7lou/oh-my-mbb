@@ -1,0 +1,51 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: customer-lifecycle-loop
+title: Customer Lifecycle Loop
+version: 1.0.0
+tags:
+  - customer
+  - lifecycle
+  - retention
+  - journey
+framework_spec:
+  topology_id: cyclic-flywheel
+  reporting_chapter: Business Review (经营数据)
+  focal_slot_rule: The lifetime-value core is focal; the six lifecycle stages read as an even clockwise
+    ring.
+  capacity:
+    min_nodes: 6
+    max_nodes: 9
+    max_chars_per_node: 36
+  slots:
+    - slot_id: core
+      role: core
+      default_label: Customer Lifetime Value
+      emphasis: true
+    - slot_id: node-awareness
+      role: radial_node
+      default_label: Awareness
+    - slot_id: node-consideration
+      role: radial_node
+      default_label: Consideration
+    - slot_id: node-purchase
+      role: radial_node
+      default_label: Purchase
+    - slot_id: node-onboarding
+      role: radial_node
+      default_label: Onboarding
+    - slot_id: node-adoption
+      role: radial_node
+      default_label: Adoption & Value
+    - slot_id: node-renewal
+      role: radial_node
+      default_label: Renewal & Referral
+    - slot_id: arc
+      role: arc_arrow
+      default_label: Feedback & Referral Loop
+    - slot_id: callout
+      role: callout
+      default_label: Churn Trigger & Save Play

@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oh-my-mbb.local/schemas/engagement-state.schema.json",
+  "title": "oh-my-mbb Engagement, Storyline, Evidence & SOP Flywheel Contracts",
+  "description": "Canonical artifact schemas exchanged between Mindmbb, Buildmbb, Reportmbb, and PartnerCritic inside workspaces/<slug>/.",
+  "type": "object",
+  "required": ["schema_version", "artifact_kind"],
+  "properties": {
+    "schema_version": { "const": "oh-my-mbb.engagement.v1" },
+    "artifact_kind": {
+      "enum": [
+        "decision-brief",
+        "evidence-ledger",
+        "storyline-ghost-deck",
+        "slide-compilation-plan",
+        "sop-contract",
+        "critique-report"
+      ]
+    },
+    "brief": { "$ref": "#/$defs/DecisionBrief" },
+    "evidence": { "$ref": "#/$defs/EvidenceLedger" },
+    "storyline": { "$ref": "#/$defs/StorylineGhostDeck" },
+    "slides": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SemanticSlideSpec" }
+    },
+    "sop": { "$ref": "#/$defs/SopFourTupleContract" },
+    "critique": { "$ref": "#/$defs/PartnerCritiqueReport" }
+  },
+  "$defs": {
+    "T8NarrativeEntity": {
+      "type": "object",
+      "required": ["entity_type", "raw_value", "formatted_text", "evidence_id"],
+      "properties": {
+        "entity_type": {
+          "enum": [
+            "metric_name",
+            "metric_value",
+            "delta_value",
+            "ratio_value",
+            "contribute_ratio",
+            "multiple",
+            "cagr",
+            "rank",
+            "benchmark",
+            "anomaly",
+            "time_period"
+          ]
+        },
+        "raw_value": { "type": ["number", "string"] },
+        "formatted_text": { "type": "string" },
+        "assessment": { "enum": ["positive", "negative", "neutral", "focal", "warning"] },
+        "evidence_id": { "type": "string", "pattern": "^EV-[0-9]{3,5}$|^ILLUSTRATIVE$" }
+      },
+      "additionalProperties": false
+    },
+    "DecisionBrief": {
+      "type": "object",
+      "required": ["decision_owner", "decision_question", "scqa", "day1_hypothesis", "entry_mode"],
+      "properties": {
+        "decision_owner": { "type": "string" },
+        "audience_profile": { "type": "string" },
+        "decision_question": { "type": "string" },
+        "deadline_or_horizon": { "type": "string" },
+        "entry_mode": { "enum": ["mbb-exhibit", "mbb-story", "mbb-full", "mbb-sop-replay"] },
+        "scqa": {
+          "type": "object",
+          "required": ["situation", "complication", "question", "answer"],
+          "properties": {
+            "situation": { "type": "string" },
+            "complication": { "type": "string" },
+            "question": { "type": "string" },
+            "answer": { "type": "string" }
+          }
+        },
+        "day1_hypothesis": { "type": "string" },
+        "style_profile": {
+          "type": "string",
+          "default": "mbb-economist-hybrid"
+        },
+        "aspect_ratio": { "enum": ["16:9", "4:3", "1:1"], "default": "16:9" },
+        "brand_seed_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "EvidenceLedger": {
+      "type": "object",
+      "required": ["sources", "items"],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_id", "title", "tier", "kind"],
+            "properties": {
+              "source_id": { "type": "string" },
+              "title": { "type": "string" },
+              "publisher": { "type": "string" },
+              "published_date": { "type": "string" },
+              "locator_or_url": { "type": "string" },
+              "sha256": { "type": "string" },
+              "tier": { "enum": ["T1", "T2", "T3", "T4", "USER_PRIMARY"] },
+              "kind": { "enum": ["spreadsheet", "database", "document", "web_primary", "derived"] }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["evidence_id", "metric", "value", "unit", "period", "source_id", "grade"],
+            "properties": {
+              "evidence_id": { "type": "string", "pattern": "^EV-[0-9]{3,5}$" },
+              "metric": { "type": "string" },
+              "value": { "type": ["number", "string"] },
+              "unit": { "type": "string" },
+              "period": { "type": "string" },
+              "source_id": { "type": "string" },
+              "exact_locator": { "type": "string" },
+              "verbatim_excerpt": { "type": "string" },
+              "formula_excel": { "type": "string" },
+              "derived_from": { "type": "array", "items": { "type": "string" } },
+              "grade": { "enum": ["A", "B", "C", "E"] },
+              "caveat_or_conflict": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "StorylineGhostDeck": {
+      "type": "object",
+      "required": ["pattern_id", "governing_thought", "candidate_storylines_considered", "sections", "ghost_slides"],
+      "properties": {
+        "pattern_id": {
+          "enum": [
+            "close-the-gap",
+            "rumelt-kernel",
+            "investment-pitch",
+            "houston-problem",
+            "action-jackson",
+            "option-tradeoff",
+            "editorial-briefing"
+          ]
+        },
+        "governing_thought": { "type": "string" },
+        "candidate_storylines_considered": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "angle", "pros", "rejection_or_selection_reason"],
+            "properties": {
+              "id": { "type": "string" },
+              "angle": { "type": "string" },
+              "pros": { "type": "string" },
+              "rejection_or_selection_reason": { "type": "string" }
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["section_id", "title", "exec_summary_claim"],
+            "properties": {
+              "section_id": { "type": "string" },
+              "title": { "type": "string" },
+              "exec_summary_claim": { "type": "string" }
+            }
+          }
+        },
+        "ghost_slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slide_id", "section_id", "action_title", "ast_before", "ast_after", "dummy_exhibit_archetype", "hypothesis_status"],
+            "properties": {
+              "slide_id": { "type": "string" },
+              "section_id": { "type": "string" },
+              "hypothesis_code": { "type": "string" },
+              "action_title": { "type": "string" },
+              "ast_before": { "type": "string" },
+              "ast_after": { "type": "string" },
+              "dummy_exhibit_archetype": { "type": "string" },
+              "required_data_query": { "type": "string" },
+              "hypothesis_status": { "enum": ["pending", "confirmed", "revised", "refuted"] }
+            }
+          }
+        }
+      }
+    },
+    "SemanticSlideSpec": {
+      "description": "Strictly semantic slide contract consumed by Reportmbb compiler. Raw coordinate keys (x, y, left, top, width, height) are forbidden.",
+      "type": "object",
+      "required": ["slide_id", "role", "spatial_grammar", "action_title", "exhibits"],
+      "not": {
+        "anyOf": [
+          { "required": ["x"] },
+          { "required": ["y"] },
+          { "required": ["left"] },
+          { "required": ["top"] },
+          { "required": ["width"] },
+          { "required": ["height"] }
+        ]
+      },
+      "properties": {
+        "slide_id": { "type": "string" },
+        "section_breadcrumb": { "type": "string" },
+        "role": { "enum": ["cover", "exec-summary", "section-divider", "analytical", "framework", "decision", "closing"] },
+        "status_sticker": {
+          "enum": ["DRAFT", "PRELIMINARY", "ILLUSTRATIVE", "WORK IN PROGRESS", "CONFIDENTIAL", "INTERNAL"],
+          "description": "Optional status label in the upper right corner of the slide."
+        },
+        "spatial_grammar": {
+          "enum": [
+            "full-exhibit",
+            "y-synced-table",
+            "x-synced-strip",
+            "small-multiples",
+            "numbered-takeaway-rail",
+            "co-aligned-commentary",
+            "multi-chart-2x2"
+          ]
+        },
+        "action_title": { "type": "string" },
+        "unit_line": {
+          "type": "object",
+          "required": ["metric_bold", "unit", "period"],
+          "properties": {
+            "metric_bold": { "type": "string" },
+            "unit": { "type": "string" },
+            "period": { "type": "string" }
+          }
+        },
+        "inline_entities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/T8NarrativeEntity" }
+        },
+        "exhibits": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["exhibit_id", "kind", "archetype_id", "data_ref"],
+            "properties": {
+              "exhibit_id": { "type": "string" },
+              "kind": { "enum": ["quantitative-chart", "conceptual-framework"] },
+              "archetype_id": { "type": "string" },
+              "data_ref": { "type": "string" },
+              "focal_keys": { "type": "array", "items": { "type": "string" } },
+              "annotations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["type"],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "lineY",
+                        "lineX",
+                        "rangeX",
+                        "rangeY",
+                        "connector_bridge",
+                        "point_callout",
+                        "span_bracket",
+                        "sloped_cagr_arrow",
+                        "total_diff_arrow",
+                        "level_diff_arrow",
+                        "avg_value_pointer",
+                        "axis_break"
+                      ]
+                    },
+                    "target": {},
+                    "label": { "type": "string" },
+                    "evidence_id": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "takeaways": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["lead_in_bold", "interpretation"],
+            "properties": {
+              "anchor_badge": { "type": "integer", "minimum": 1, "maximum": 6 },
+              "lead_in_bold": { "type": "string" },
+              "interpretation": { "type": "string" }
+            }
+          }
+        },
+        "so_what_strip": { "type": "string" },
+        "provenance_footer": { "type": "string" },
+        "speaker_pitch_30s": {
+          "type": "object",
+          "required": ["script", "transition"],
+          "properties": {
+            "script": { "type": "string" },
+            "transition": { "type": "string" }
+          }
+        }
+      }
+    },
+    "SopFourTupleContract": {
+      "type": "object",
+      "required": ["sop_id", "version", "fetch_spec", "screening_spec", "visual_paradigm", "writing_paradigm"],
+      "properties": {
+        "sop_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "version": { "type": "string" },
+        "parameters": { "type": "array", "items": { "type": "string" } },
+        "fetch_spec": { "type": "object" },
+        "screening_spec": { "type": "object" },
+        "visual_paradigm": { "type": "object" },
+        "writing_paradigm": { "type": "object" }
+      }
+    },
+    "PartnerCritiqueReport": {
+      "type": "object",
+      "required": ["isolated_blank_context", "cycle", "passed", "dimension_verdicts", "findings"],
+      "properties": {
+        "isolated_blank_context": { "const": true },
+        "cycle": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "passed": { "type": "boolean" },
+        "dimension_verdicts": {
+          "type": "object",
+          "required": ["glance_focal_3s", "figure_ground_restraint", "spatial_co_alignment", "bilingual_typography", "so_what_non_redundant", "deck_rhythm"],
+          "properties": {
+            "glance_focal_3s": { "enum": ["PASS", "FAIL"] },
+            "figure_ground_restraint": { "enum": ["PASS", "FAIL"] },
+            "spatial_co_alignment": { "enum": ["PASS", "FAIL"] },
+            "bilingual_typography": { "enum": ["PASS", "FAIL"] },
+            "so_what_non_redundant": { "enum": ["PASS", "FAIL"] },
+            "deck_rhythm": { "enum": ["PASS", "FAIL"] }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slide_id", "signal", "owner", "defect", "prescribed_fix"],
+            "properties": {
+              "slide_id": { "type": "string" },
+              "signal": { "enum": ["CRITIQUE_REVISE_COPY", "CRITIQUE_REVISE_LAYOUT", "VERDICT_REVISED"] },
+              "owner": { "enum": ["Mindmbb", "Buildmbb", "Reportmbb"] },
+              "defect": { "type": "string" },
+              "prescribed_fix": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

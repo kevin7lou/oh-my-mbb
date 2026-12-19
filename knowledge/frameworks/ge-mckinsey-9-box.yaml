@@ -1,0 +1,60 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: ge-mckinsey-9-box
+title: GE-McKinsey 9-Box
+version: 1.0.0
+tags:
+  - portfolio
+  - industry-attractiveness
+  - competitive-strength
+  - prioritization
+framework_spec:
+  topology_id: matrix-grid
+  reporting_chapter: Business Review (经营数据)
+  focal_slot_rule: The top-left invest cell is focal; the diagonal band stays mid-tone and the exit
+    corner recedes to whisper fill.
+  capacity:
+    min_nodes: 9
+    max_nodes: 12
+    max_chars_per_node: 34
+  slots:
+    - slot_id: axis-x
+      role: axis_x
+      default_label: Competitive Strength (Strong → Weak)
+    - slot_id: axis-y
+      role: axis_y
+      default_label: Industry Attractiveness (High → Low)
+    - slot_id: cell-1-1
+      role: quadrant
+      default_label: Invest to Grow
+      emphasis: true
+    - slot_id: cell-1-2
+      role: quadrant
+      default_label: Invest to Build
+    - slot_id: cell-1-3
+      role: quadrant
+      default_label: Selectively Build
+    - slot_id: cell-2-1
+      role: quadrant
+      default_label: Invest to Grow
+    - slot_id: cell-2-2
+      role: quadrant
+      default_label: Selectivity — Manage for Earnings
+    - slot_id: cell-2-3
+      role: quadrant
+      default_label: Restructure or Partner
+    - slot_id: cell-3-1
+      role: quadrant
+      default_label: Protect & Reap
+    - slot_id: cell-3-2
+      role: quadrant
+      default_label: Manage for Cash
+    - slot_id: cell-3-3
+      role: quadrant
+      default_label: Divest or Exit
+    - slot_id: corner-tag
+      role: corner_tag
+      default_label: Three-Tier Investment Ladder

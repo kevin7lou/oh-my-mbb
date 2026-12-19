@@ -1,0 +1,45 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: strategic-positioning-2x2
+title: Strategic Positioning 2x2
+version: 1.0.0
+tags:
+  - positioning
+  - differentiation
+  - pricing
+  - competitive-strategy
+framework_spec:
+  topology_id: matrix-grid
+  reporting_chapter: Strategy Synthesis (策略方案)
+  focal_slot_rule: The differentiated-premium quadrant holds the focal fill as the intended destination
+    position.
+  capacity:
+    min_nodes: 4
+    max_nodes: 8
+    max_chars_per_node: 42
+  slots:
+    - slot_id: axis-x
+      role: axis_x
+      default_label: Cost Position (Premium → Value)
+    - slot_id: axis-y
+      role: axis_y
+      default_label: Perceived Differentiation (Low → High)
+    - slot_id: quadrant-premium
+      role: quadrant
+      default_label: Premium Specialist
+    - slot_id: quadrant-broad
+      role: quadrant
+      default_label: Broad Differentiator
+      emphasis: true
+    - slot_id: quadrant-cost
+      role: quadrant
+      default_label: Cost Leader
+    - slot_id: quadrant-stuck
+      role: quadrant
+      default_label: Stuck in the Middle
+    - slot_id: corner-tag
+      role: corner_tag
+      default_label: Where We Choose to Win

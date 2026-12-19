@@ -1,0 +1,59 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: competitive-capability-benchmark
+title: Competitive Capability Benchmark Matrix
+version: 1.0.0
+tags:
+  - benchmark
+  - capability
+  - competitive
+  - gap-analysis
+framework_spec:
+  topology_id: comparison-scorecard
+  reporting_chapter: Business Review (经营数据)
+  focal_slot_rule: Our own column is focal; competitors stay context-toned so the gap reads instantly.
+  capacity:
+    min_nodes: 4
+    max_nodes: 20
+    max_chars_per_node: 30
+  slots:
+    - slot_id: criterion-brand
+      role: criterion
+      default_label: Brand Strength
+    - slot_id: criterion-cost
+      role: criterion
+      default_label: Cost Position
+    - slot_id: criterion-breadth
+      role: criterion
+      default_label: Product Breadth
+    - slot_id: criterion-channel
+      role: criterion
+      default_label: Channel Reach
+    - slot_id: criterion-service
+      role: criterion
+      default_label: Service Quality
+    - slot_id: criterion-innovation
+      role: criterion
+      default_label: Innovation Rate
+    - slot_id: option-us
+      role: option
+      default_label: Our Company
+      emphasis: true
+    - slot_id: option-a
+      role: option
+      default_label: Competitor A
+    - slot_id: option-b
+      role: option
+      default_label: Competitor B
+    - slot_id: option-leader
+      role: option
+      default_label: Category Leader
+    - slot_id: score-cell
+      role: score_cell
+      default_label: Normalized Capability Score (0–4)
+    - slot_id: status-pill
+      role: status_pill
+      default_label: Gap vs Leader

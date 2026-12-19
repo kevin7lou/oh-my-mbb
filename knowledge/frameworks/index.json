@@ -1,0 +1,362 @@
+[
+  {
+    "id": "strategy-house",
+    "title": "Strategy House",
+    "topology_id": "temple-house",
+    "tags": [
+      "strategy",
+      "corporate-strategy",
+      "value-proposition",
+      "operating-logic"
+    ],
+    "file": "strategy-house.yaml"
+  },
+  {
+    "id": "operating-model-temple",
+    "title": "Operating Model Temple",
+    "topology_id": "temple-house",
+    "tags": [
+      "operating-model",
+      "organization",
+      "process",
+      "governance"
+    ],
+    "file": "operating-model-temple.yaml"
+  },
+  {
+    "id": "digital-transformation-architecture",
+    "title": "Digital Transformation Architecture",
+    "topology_id": "temple-house",
+    "tags": [
+      "digital",
+      "transformation",
+      "architecture",
+      "data-platform"
+    ],
+    "file": "digital-transformation-architecture.yaml"
+  },
+  {
+    "id": "ma-post-merger-integration-pillars",
+    "title": "M&A Post-Merger Integration Pillars",
+    "topology_id": "temple-house",
+    "tags": [
+      "m-and-a",
+      "integration",
+      "synergy",
+      "change-management"
+    ],
+    "file": "ma-post-merger-integration-pillars.yaml"
+  },
+  {
+    "id": "bcg-growth-share-2x2",
+    "title": "BCG Growth-Share 2x2",
+    "topology_id": "matrix-grid",
+    "tags": [
+      "portfolio",
+      "growth-share",
+      "capital-allocation",
+      "business-review"
+    ],
+    "file": "bcg-growth-share-2x2.yaml"
+  },
+  {
+    "id": "ge-mckinsey-9-box",
+    "title": "GE-McKinsey 9-Box",
+    "topology_id": "matrix-grid",
+    "tags": [
+      "portfolio",
+      "industry-attractiveness",
+      "competitive-strength",
+      "prioritization"
+    ],
+    "file": "ge-mckinsey-9-box.yaml"
+  },
+  {
+    "id": "ansoff-growth-matrix",
+    "title": "Ansoff Growth Matrix",
+    "topology_id": "matrix-grid",
+    "tags": [
+      "growth",
+      "market-entry",
+      "risk-ladder",
+      "product-strategy"
+    ],
+    "file": "ansoff-growth-matrix.yaml"
+  },
+  {
+    "id": "risk-impact-prioritization-matrix",
+    "title": "Risk-Impact Prioritization Matrix",
+    "topology_id": "matrix-grid",
+    "tags": [
+      "risk",
+      "prioritization",
+      "controls",
+      "mitigation"
+    ],
+    "file": "risk-impact-prioritization-matrix.yaml"
+  },
+  {
+    "id": "strategic-positioning-2x2",
+    "title": "Strategic Positioning 2x2",
+    "topology_id": "matrix-grid",
+    "tags": [
+      "positioning",
+      "differentiation",
+      "pricing",
+      "competitive-strategy"
+    ],
+    "file": "strategic-positioning-2x2.yaml"
+  },
+  {
+    "id": "growth-flywheel",
+    "title": "Growth Flywheel",
+    "topology_id": "cyclic-flywheel",
+    "tags": [
+      "growth",
+      "flywheel",
+      "compounding",
+      "customer-economics"
+    ],
+    "file": "growth-flywheel.yaml"
+  },
+  {
+    "id": "customer-lifecycle-loop",
+    "title": "Customer Lifecycle Loop",
+    "topology_id": "cyclic-flywheel",
+    "tags": [
+      "customer",
+      "lifecycle",
+      "retention",
+      "journey"
+    ],
+    "file": "customer-lifecycle-loop.yaml"
+  },
+  {
+    "id": "continuous-improvement-flywheel",
+    "title": "Continuous Improvement / SOP Evolution Flywheel",
+    "topology_id": "cyclic-flywheel",
+    "tags": [
+      "pdca",
+      "continuous-improvement",
+      "sop",
+      "quality"
+    ],
+    "file": "continuous-improvement-flywheel.yaml"
+  },
+  {
+    "id": "two-sided-platform-ecosystem",
+    "title": "Two-Sided Platform Ecosystem",
+    "topology_id": "hub-and-network",
+    "tags": [
+      "platform",
+      "marketplace",
+      "network-effects",
+      "ecosystem"
+    ],
+    "file": "two-sided-platform-ecosystem.yaml"
+  },
+  {
+    "id": "stakeholder-influence-map",
+    "title": "Stakeholder Influence Map",
+    "topology_id": "hub-and-network",
+    "tags": [
+      "stakeholders",
+      "influence",
+      "engagement",
+      "change-management"
+    ],
+    "file": "stakeholder-influence-map.yaml"
+  },
+  {
+    "id": "core-competency-hub-and-spokes",
+    "title": "Core-Competency Hub & Spokes",
+    "topology_id": "hub-and-network",
+    "tags": [
+      "core-competency",
+      "capability",
+      "adjacency",
+      "portfolio"
+    ],
+    "file": "core-competency-hub-and-spokes.yaml"
+  },
+  {
+    "id": "porter-value-chain",
+    "title": "Porter's Value Chain",
+    "topology_id": "stage-chain-chevron",
+    "tags": [
+      "value-chain",
+      "activity-analysis",
+      "cost-drivers",
+      "margin"
+    ],
+    "file": "porter-value-chain.yaml"
+  },
+  {
+    "id": "gtm-multi-stream-launch-roadmap",
+    "title": "GTM Multi-Stream Launch Roadmap",
+    "topology_id": "stage-chain-chevron",
+    "tags": [
+      "go-to-market",
+      "launch",
+      "roadmap",
+      "workstreams"
+    ],
+    "file": "gtm-multi-stream-launch-roadmap.yaml"
+  },
+  {
+    "id": "customer-journey-funnel",
+    "title": "Customer Journey Funnel",
+    "topology_id": "stage-chain-chevron",
+    "tags": [
+      "funnel",
+      "customer-journey",
+      "conversion",
+      "moments-of-truth"
+    ],
+    "file": "customer-journey-funnel.yaml"
+  },
+  {
+    "id": "innovation-stage-gate",
+    "title": "Innovation Stage-Gate",
+    "topology_id": "stage-chain-chevron",
+    "tags": [
+      "innovation",
+      "stage-gate",
+      "r-and-d",
+      "portfolio-gating"
+    ],
+    "file": "innovation-stage-gate.yaml"
+  },
+  {
+    "id": "transformation-phased-roadmap",
+    "title": "Transformation Phased Roadmap",
+    "topology_id": "stage-chain-chevron",
+    "tags": [
+      "transformation",
+      "roadmap",
+      "phasing",
+      "change"
+    ],
+    "file": "transformation-phased-roadmap.yaml"
+  },
+  {
+    "id": "north-star-kpi-driver-tree",
+    "title": "North Star KPI Driver Tree",
+    "topology_id": "cascade-tree",
+    "tags": [
+      "kpi",
+      "north-star",
+      "driver-tree",
+      "metrics"
+    ],
+    "file": "north-star-kpi-driver-tree.yaml"
+  },
+  {
+    "id": "roic-dupont-value-tree",
+    "title": "ROIC / DuPont Value Tree",
+    "topology_id": "cascade-tree",
+    "tags": [
+      "roic",
+      "dupont",
+      "value-drivers",
+      "financial-analysis"
+    ],
+    "file": "roic-dupont-value-tree.yaml"
+  },
+  {
+    "id": "mece-issue-tree",
+    "title": "MECE Issue Tree",
+    "topology_id": "cascade-tree",
+    "tags": [
+      "mece",
+      "issue-tree",
+      "problem-structuring",
+      "hypothesis"
+    ],
+    "file": "mece-issue-tree.yaml"
+  },
+  {
+    "id": "cost-reduction-lever-tree",
+    "title": "Cost-Reduction Lever Tree",
+    "topology_id": "cascade-tree",
+    "tags": [
+      "cost",
+      "levers",
+      "efficiency",
+      "margin-improvement"
+    ],
+    "file": "cost-reduction-lever-tree.yaml"
+  },
+  {
+    "id": "vendor-option-tradeoff-scorecard",
+    "title": "Vendor / Option Trade-off Scorecard",
+    "topology_id": "comparison-scorecard",
+    "tags": [
+      "vendor-selection",
+      "trade-off",
+      "scorecard",
+      "procurement"
+    ],
+    "file": "vendor-option-tradeoff-scorecard.yaml"
+  },
+  {
+    "id": "competitive-capability-benchmark",
+    "title": "Competitive Capability Benchmark Matrix",
+    "topology_id": "comparison-scorecard",
+    "tags": [
+      "benchmark",
+      "capability",
+      "competitive",
+      "gap-analysis"
+    ],
+    "file": "competitive-capability-benchmark.yaml"
+  },
+  {
+    "id": "initiative-feasibility-impact-scorecard",
+    "title": "Initiative Feasibility vs Impact Scorecard",
+    "topology_id": "comparison-scorecard",
+    "tags": [
+      "prioritization",
+      "feasibility",
+      "impact",
+      "portfolio-sequencing"
+    ],
+    "file": "initiative-feasibility-impact-scorecard.yaml"
+  },
+  {
+    "id": "pestel-macro-scan",
+    "title": "PESTEL Macro Scan",
+    "topology_id": "structured-bento-canvas",
+    "tags": [
+      "pestel",
+      "macro-environment",
+      "scan",
+      "scenario"
+    ],
+    "file": "pestel-macro-scan.yaml"
+  },
+  {
+    "id": "executive-qbr-one-pager",
+    "title": "One-Pager Executive QBR Dashboard",
+    "topology_id": "structured-bento-canvas",
+    "tags": [
+      "qbr",
+      "executive",
+      "one-pager",
+      "dashboard"
+    ],
+    "file": "executive-qbr-one-pager.yaml"
+  },
+  {
+    "id": "business-model-value-proposition-canvas",
+    "title": "Business Model / Value Proposition Canvas",
+    "topology_id": "structured-bento-canvas",
+    "tags": [
+      "business-model",
+      "canvas",
+      "value-proposition",
+      "unit-economics"
+    ],
+    "file": "business-model-value-proposition-canvas.yaml"
+  }
+]

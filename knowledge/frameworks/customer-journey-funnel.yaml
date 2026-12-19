@@ -1,0 +1,44 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: customer-journey-funnel
+title: Customer Journey Funnel
+version: 1.0.0
+tags:
+  - funnel
+  - customer-journey
+  - conversion
+  - moments-of-truth
+framework_spec:
+  topology_id: stage-chain-chevron
+  reporting_chapter: Business Review (经营数据)
+  focal_slot_rule: The conversion stage is focal as the narrowest and most valuable point of the funnel.
+  capacity:
+    min_nodes: 5
+    max_nodes: 9
+    max_chars_per_node: 34
+  slots:
+    - slot_id: stage-awareness
+      role: stage
+      default_label: Awareness
+    - slot_id: stage-interest
+      role: stage
+      default_label: Interest
+    - slot_id: stage-evaluation
+      role: stage
+      default_label: Evaluation
+    - slot_id: stage-conversion
+      role: stage
+      default_label: Conversion
+      emphasis: true
+    - slot_id: stage-retention
+      role: stage
+      default_label: Retention & Advocacy
+    - slot_id: lane-moments
+      role: swimlane
+      default_label: Moments of Truth & Touchpoints
+    - slot_id: gate-dropoff
+      role: gate
+      default_label: Drop-off Checkpoint

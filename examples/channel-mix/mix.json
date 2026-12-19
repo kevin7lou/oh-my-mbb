@@ -1,0 +1,12 @@
+{
+  "mode": "100%",
+  "ribbon_opacity": 0.42,
+  "periods": ["FY23", "FY24", "FY25"],
+  "period_totals": ["$80m", "$100m", "$120m"],
+  "segments": [
+    { "name": "Direct", "values": [20, 30, 50], "color_hex": "#00796F", "focal": true },
+    { "name": "Partners", "values": [35, 32, 25], "color_hex": "#183753" },
+    { "name": "Retail", "values": [25, 23, 15], "color_hex": "#85A9BE" },
+    { "name": "Wholesale", "values": [20, 15, 10], "color_hex": "#CEDDE6" }
+  ]
+}

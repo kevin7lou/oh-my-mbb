@@ -1,0 +1,45 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: risk-impact-prioritization-matrix
+title: Risk-Impact Prioritization Matrix
+version: 1.0.0
+tags:
+  - risk
+  - prioritization
+  - controls
+  - mitigation
+framework_spec:
+  topology_id: matrix-grid
+  reporting_chapter: Risk Assurance (风险保障)
+  focal_slot_rule: The high-likelihood / high-impact corner is the sole focal cell; everything below
+    the diagonal is muted.
+  capacity:
+    min_nodes: 4
+    max_nodes: 9
+    max_chars_per_node: 38
+  slots:
+    - slot_id: axis-x
+      role: axis_x
+      default_label: Likelihood (Low → High)
+    - slot_id: axis-y
+      role: axis_y
+      default_label: Impact / Severity (Low → High)
+    - slot_id: quadrant-monitor
+      role: quadrant
+      default_label: Monitor — Accept & Watch
+    - slot_id: quadrant-manage
+      role: quadrant
+      default_label: Manage — Contain & Track
+    - slot_id: quadrant-mitigate
+      role: quadrant
+      default_label: Mitigate — Actively Reduce
+    - slot_id: quadrant-critical
+      role: quadrant
+      default_label: Critical — Escalate & Pre-empt
+      emphasis: true
+    - slot_id: corner-tag
+      role: corner_tag
+      default_label: Residual Risk Heat Scale

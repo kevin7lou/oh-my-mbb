@@ -1,0 +1,56 @@
+# oh-my-mbb · Conceptual Framework Preset
+# Clean-room parametric abstraction bound to a single F1..F8 topology solver.
+# No third-party artwork, prose, or template XML is reproduced here.
+schema_version: oh-my-mbb.extension.v1
+extension_kind: conceptual-framework
+id: cost-reduction-lever-tree
+title: Cost-Reduction Lever Tree
+version: 1.0.0
+tags:
+  - cost
+  - levers
+  - efficiency
+  - margin-improvement
+framework_spec:
+  topology_id: cascade-tree
+  reporting_chapter: Diagnosis (问题诊断)
+  focal_slot_rule: The total cost-base root is focal; the three lever families are equal-weight branches.
+  capacity:
+    min_nodes: 5
+    max_nodes: 24
+    max_chars_per_node: 32
+  slots:
+    - slot_id: root
+      role: root
+      default_label: Total Addressable Cost Base
+      emphasis: true
+    - slot_id: branch-procurement
+      role: branch
+      default_label: Procurement & Spend
+    - slot_id: branch-operations
+      role: branch
+      default_label: Operations & Delivery
+    - slot_id: branch-overhead
+      role: branch
+      default_label: Overhead & Organization
+    - slot_id: leaf-supplier
+      role: leaf
+      default_label: Supplier Consolidation
+    - slot_id: leaf-spec
+      role: leaf
+      default_label: Specification & Demand Shaping
+    - slot_id: leaf-automation
+      role: leaf
+      default_label: Process Automation
+    - slot_id: leaf-yield
+      role: leaf
+      default_label: Yield & Rework Reduction
+    - slot_id: leaf-span
+      role: leaf
+      default_label: Span, Layer & Location
+    - slot_id: leaf-footprint
+      role: leaf
+      default_label: Facility & Asset Footprint
+    - slot_id: operator
+      role: operator
+      default_label: Additive Savings Stack (+)
