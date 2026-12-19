@@ -32,12 +32,19 @@ _HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
 def _version() -> str:
-    try:
-        from . import __version__ as version
+    if __package__:
+        from . import __version__
 
-        return str(version)
-    except Exception:
-        return "0.1.0"
+        return __version__
+
+    # Direct invocation from the source tree has no package context.
+    import tomllib
+
+    manifest = Path(__file__).resolve().parents[2] / "pyproject.toml"
+    if not manifest.is_file():
+        return "unknown"
+    with manifest.open("rb") as stream:
+        return tomllib.load(stream)["project"]["version"]
 
 
 def _load_json(path: str | Path) -> Any:

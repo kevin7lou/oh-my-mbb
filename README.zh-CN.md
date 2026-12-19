@@ -4,7 +4,7 @@
 
 **让策略报告里的数字有据可查，图表在 PowerPoint 里可编辑。**
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [v2.0.0](https://github.com/kevin7lou/oh-my-mbb/releases/tag/v2.0.0)
 
 [快速开始](#快速开始) · [示例](examples/channel-mix/plan.json) · [图表目录](knowledge/chart-archetypes/catalog.yaml) · [智能体技能](#智能体技能) · [贡献者](#贡献者) · [MIT](LICENSE)
 
@@ -63,7 +63,18 @@ PowerPoint 中的文字和形状可以编辑，部分图表还支持 PowerPoint 
 
 ## 贡献者
 
-项目由 [@kevin7lou](https://github.com/kevin7lou) 维护。感谢 **ChatGPT**、**Antigravity** 和 **DeepSeek** 提供 AI 辅助。
+项目由 [@kevin7lou](https://github.com/kevin7lou) 维护。感谢以下 AI 工具提供协助。
+
+<table>
+  <tr>
+    <td align="center" width="116"><a href="https://antigravity.google/"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/antigravity-color.png" width="40" height="40" alt=""><br><strong>Antigravity</strong></a></td>
+    <td align="center" width="116"><a href="https://gemini.google.com/"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/gemini-color.png" width="40" height="40" alt=""><br><strong>Gemini</strong></a></td>
+    <td align="center" width="116"><a href="https://www.deepseek.com/"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/deepseek-color.png" width="40" height="40" alt=""><br><strong>DeepSeek</strong></a></td>
+    <td align="center" width="116"><a href="https://chatgpt.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/dark/openai.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/openai.png" width="40" height="40" alt=""></picture><br><strong>ChatGPT</strong></a></td>
+  </tr>
+</table>
+
+<sub>图标来自 [Lobe Icons](https://github.com/lobehub/lobe-icons) · [MIT 许可](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/LICENSE)</sub>
 
 欢迎参与改进。反馈渲染问题时，请附上能复现问题的最小页面计划、虚构数据和预期效果。请勿提交客户材料、访问凭据或私人工作区。
 

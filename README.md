@@ -4,7 +4,7 @@
 
 **Build editable strategy decks from data you can trace.**
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [v2.0.0](https://github.com/kevin7lou/oh-my-mbb/releases/tag/v2.0.0)
 
 [Quick start](#quick-start) · [Example](examples/channel-mix/plan.json) · [Chart catalog](knowledge/chart-archetypes/catalog.yaml) · [Agent skills](#agent-skills) · [Contributors](#contributors) · [MIT](LICENSE)
 
@@ -63,7 +63,18 @@ Preview the installer with `python3 scripts/install_skills.py --dry-run --target
 
 ## Contributors
 
-Maintained by [@kevin7lou](https://github.com/kevin7lou) with AI assistance from **ChatGPT**, **Antigravity**, and **DeepSeek**.
+Maintained by [@kevin7lou](https://github.com/kevin7lou) with help from these AI tools.
+
+<table>
+  <tr>
+    <td align="center" width="116"><a href="https://antigravity.google/"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/antigravity-color.png" width="40" height="40" alt=""><br><strong>Antigravity</strong></a></td>
+    <td align="center" width="116"><a href="https://gemini.google.com/"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/gemini-color.png" width="40" height="40" alt=""><br><strong>Gemini</strong></a></td>
+    <td align="center" width="116"><a href="https://www.deepseek.com/"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/deepseek-color.png" width="40" height="40" alt=""><br><strong>DeepSeek</strong></a></td>
+    <td align="center" width="116"><a href="https://chatgpt.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/dark/openai.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-png/light/openai.png" width="40" height="40" alt=""></picture><br><strong>ChatGPT</strong></a></td>
+  </tr>
+</table>
+
+<sub>Icons by [Lobe Icons](https://github.com/lobehub/lobe-icons) · [MIT](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/LICENSE)</sub>
 
 Contributions are welcome. For a rendering issue, include a minimal plan, synthetic data, and the output you expected. Keep client files, credentials, and private workspaces out of submissions.
 
