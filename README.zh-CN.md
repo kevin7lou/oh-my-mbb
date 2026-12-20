@@ -39,6 +39,10 @@ uv run --project packages/mbb_core --locked mbb qa gate1 examples/channel-mix/pl
 
 ## 工作原理
 
+[![技术架构图，展示智能体技能、按需数据处理、页面编译器、共享页面模型、PowerPoint 与 SVG/HTML 输出以及质量检查。](docs/assets/architecture.zh-CN.svg)](docs/assets/architecture.zh-CN.svg)
+
+*点击图片可查看原始 SVG。虚线表示独立于编译流程执行的数据准备与质量检查。*
+
 | 任务 | 你可以控制的内容 | 入口 |
 | --- | --- | --- |
 | 界定决策 | 业务问题、听众、待验证的假设和页面顺序 | [项目数据结构](schemas/engagement-state.schema.json) |

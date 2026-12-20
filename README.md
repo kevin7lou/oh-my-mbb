@@ -39,6 +39,10 @@ Follow the [$30 million claim](examples/channel-mix/plan.json) to `EV-003` in th
 
 ## How it works
 
+[![Architecture diagram showing agent skills, optional data processing, the slide compiler, shared scene graph, PowerPoint and SVG/HTML outputs, and quality checks.](docs/assets/architecture.en.svg)](docs/assets/architecture.en.svg)
+
+*Select the diagram to open the full-size SVG. Dashed arrows indicate data preparation and checks that run separately from compilation.*
+
 | Task | What you control | Where to start |
 | --- | --- | --- |
 | Frame the decision | Question, audience, working hypothesis, and slide sequence | [Engagement schema](schemas/engagement-state.schema.json) |
